@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using TMPro;
-using UnityEngine.InputSystem;
 
 public class CargoDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
@@ -36,59 +35,26 @@ public class CargoDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
         uiMgr = UIManager.instance;
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
     public void OnBeginDrag(PointerEventData eventData)
     {
-        //Debug.Log("Begin Drag");
         iconParent = transform.parent;
         transform.SetParent(transform.root);
         transform.SetAsLastSibling();
         image.raycastTarget = false;
-
-        CargoDragDeductQuantity();
-        //Debug.Log("CargoDrag - Begin Drag");
         uiMgr.ToggleStockDragRaycast(false);
     }
 
     public void OnDrag(PointerEventData eventData)
     {
-        //Debug.Log("On Drag");
-        transform.position = Mouse.current.position.value;
+        transform.position = eventData.position;
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        //Debug.Log("End Drag");
-        transform.SetParent(iconParent);
+        transform.SetParent(iconParent, false);
+        (transform as RectTransform).anchoredPosition = Vector2.zero;
         image.raycastTarget = true;
-        transform.position = iconParent.transform.position;
-
-        //return
-        ship.CargoList[cargoListId].Quantity += cargo.Quantity;
-
-        //Debug.Log("CargoDrag - End Drag - Return");
         uiMgr.ToggleStockDragRaycast(true);
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
-    public void UpdateCargoText()
-    {
-        cargoText.text = cargo.Quantity.ToString();
-    }
-
-    public void CargoDragDeductQuantity()
-    {
-        ship.CargoList[cargoListId].Quantity = 0;
     }
 
     public void CargoDragInit(NavalUnit ship, Sprite sprite, int id)
@@ -100,11 +66,19 @@ public class CargoDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
         cargo = new Cargo(c.ProductID, c.Quantity);
         cargoListId = id;
 
-        UpdateCargoText();
+        cargoText.text = cargo.Quantity.ToString();
     }
 
-    public void RemoveCargoListFromShip()
+    public bool TryRemoveCargo()
     {
+        if (cargoListId >= ship.CargoList.Count)
+            return false;
+
+        Cargo current = ship.CargoList[cargoListId];
+        if (current.ProductID != cargo.ProductID || current.Quantity != cargo.Quantity)
+            return false;
+
         ship.CargoList.RemoveAt(cargoListId);
+        return true;
     }
 }

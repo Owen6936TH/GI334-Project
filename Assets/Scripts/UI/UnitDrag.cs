@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using UnityEngine.InputSystem;
 
 public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
@@ -78,7 +77,7 @@ public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
         if (uiMgr.InEurope)
             return;
 
-        transform.position = Mouse.current.position.value;
+        transform.position = eventData.position;
     }
 
     public void OnEndDrag(PointerEventData eventData)
@@ -86,7 +85,9 @@ public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
         if (uiMgr.InEurope)
             return;
 
-        transform.SetParent(iconParent);
+        transform.SetParent(iconParent, false);
+        transform.localScale = Vector3.one;
+        unitImage.rectTransform.anchoredPosition = Vector2.zero;
         unitImage.raycastTarget = true;
     }
 

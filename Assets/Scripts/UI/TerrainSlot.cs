@@ -70,14 +70,17 @@ public class TerrainSlot : MonoBehaviour, IDropHandler
 
     public void OnDrop(PointerEventData eventData)
     {
-        if (centerHex || hex.Labor != null)
+        if (eventData.pointerDrag == null || !eventData.pointerDrag.TryGetComponent(out UnitDrag unitDrag))
             return;
+
+        if (centerHex || hex == null || hex.Labor != null
+            || !System.Array.Exists(normalYield, amount => amount > 0))
+        {
+            uiMgr.ShowManagementFeedback("Choose an empty work tile with a resource to produce.");
+            return;
+        }
 
         GameObject unitObj = eventData.pointerDrag;
-        UnitDrag unitDrag = unitObj.GetComponent<UnitDrag>();
-
-        if (unitDrag == null)
-            return;
 
         unitDrag.QuitOldTerrainSlot(); //old slot remove this labor
         unitDrag.WorkAtNewTerrainSlot(this); //this slot is remembered in this labor
@@ -93,22 +96,23 @@ public class TerrainSlot : MonoBehaviour, IDropHandler
 
     public void HexSlotInit(Hex hexData)
     {
-        if (hexData != null)
+        hex = hexData;
+        gameObject.SetActive(hex != null);
+        if (hex != null)
         {
-            hex = hexData;
             terrainImage.sprite = hex.TerrainSprite.sprite;
             SetupNormalYield();
 
+            forestImage.gameObject.SetActive(hex.HasForest);
+            townImage.gameObject.SetActive(hex.HasTown);
             if (hex.HasForest)
             {
                 forestImage.sprite = hex.ForestSprite.sprite;
-                forestImage.gameObject.SetActive(true);
             }
 
             if (hex.HasTown)
             {
                 townImage.sprite = hex.Town.TownSprite.sprite;
-                townImage.gameObject.SetActive(true);
             }
         }
     }
@@ -176,7 +180,7 @@ public class TerrainSlot : MonoBehaviour, IDropHandler
         yieldIconList.Clear();
         yieldText.gameObject.SetActive(false);
 
-        if (hex.YieldID == 0)
+        if (hex != null && hex.YieldID == 0)
             uiMgr.UpdateTotalFoodIcons();
     }
 

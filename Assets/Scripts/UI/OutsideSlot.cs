@@ -20,15 +20,15 @@ public class OutsideSlot : MonoBehaviour, IDropHandler
 
     public void OnDrop(PointerEventData eventData)
     {
-        GameObject unitObj = eventData.pointerDrag;
-        UnitDrag unitDrag = unitObj.GetComponent<UnitDrag>();
-
-        if (unitDrag == null)
+        if (UIManager.instance.InEurope || eventData.pointerDrag == null
+            || !eventData.pointerDrag.TryGetComponent(out UnitDrag unitDrag))
             return;
 
         unitDrag.IconParent = transform;
 
         unitDrag.QuitOldTerrainSlot(); //old slot remove this labor
         unitDrag.LandUnit.UnitStatus = UnitStatus.None;
+        unitDrag.CheckStatusIcon();
+        UIManager.instance.ShowManagementFeedback($"{unitDrag.LandUnit.UnitName} is available for work.");
     }
 }

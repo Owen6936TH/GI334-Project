@@ -21,6 +21,7 @@ public class ShipInPort : MonoBehaviour, IPointerClickHandler
 
     [SerializeField]
     private UIManager uiMgr;
+    private bool inTransit;
 
     void Awake()
     {
@@ -41,7 +42,8 @@ public class ShipInPort : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        Debug.Log("Click at ship");
+        if (inTransit || eventData.button != PointerEventData.InputButton.Left)
+            return;
 
         if (uiMgr.InEurope)
             uiMgr.SetupSelectedShipsCargoSlotEurope(navalUnit);
@@ -53,6 +55,10 @@ public class ShipInPort : MonoBehaviour, IPointerClickHandler
     {
         unitImage.sprite = navalUnit.UnitSprite.sprite;
         this.navalUnit = navalUnit;
+        turnText.gameObject.SetActive(true);
+        turnText.text = navalUnit.UnitName;
+        turnText.raycastTarget = false;
+        SetSelected(false);
 
         if (genShipDrag)
         {
@@ -62,9 +68,14 @@ public class ShipInPort : MonoBehaviour, IPointerClickHandler
 
     public void UpdateTurnText(int turn)
     {
-        turnText.gameObject.SetActive(true);
-        turnText.text = ($"{turn}\nTurn(s)");
-        turnText.color = Color.yellow;
+        inTransit = true;
+        turnText.text = $"{navalUnit.UnitName}\n{turn} {(turn == 1 ? "turn" : "turns")}";
+    }
+
+    public void SetSelected(bool selected)
+    {
+        turnText.color = selected ? new Color32(239, 204, 146, 255) : new Color32(213, 223, 225, 255);
+        turnText.fontStyle = selected ? FontStyles.Bold : FontStyles.Normal;
     }
 
     public ShipDrag GenerateShipDrag(NavalUnit ship)

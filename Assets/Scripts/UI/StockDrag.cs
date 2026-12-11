@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using UnityEngine.InputSystem;
 
 public class StockDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
@@ -20,62 +19,43 @@ public class StockDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
     private Transform iconParent;
     public Transform IconParent { get { return iconParent; } set { iconParent = value; } }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     public void StockDragInit(StockSlot slot)
     {
         stockSlot = slot;
         image.sprite = stockSlot.Image.sprite;
-    }
-
-    public void StockDragSetQuantity()
-    {
-        int qnty = 0;
-
-        if (stockSlot.Quantity >= 100)
-            qnty = 100;
-        else
-            qnty = stockSlot.Quantity;
-
-        stockSlot.UpdateQuantityStock(-qnty);
-
-        cargo = new Cargo(stockSlot.ProductId, qnty);
+        RectTransform icon = image.rectTransform;
+        RectTransform slotImage = slot.Image.rectTransform;
+        icon.anchorMin = slotImage.anchorMin;
+        icon.anchorMax = slotImage.anchorMax;
+        icon.anchoredPosition = slotImage.anchoredPosition;
+        icon.sizeDelta = slotImage.sizeDelta;
     }
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        //Debug.Log("Begin Drag");
         iconParent = transform.parent;
         transform.SetParent(transform.root);
         transform.SetAsLastSibling();
         image.raycastTarget = false;
 
-        StockDragSetQuantity();
+        int quantity = Mathf.Clamp(stockSlot.Quantity, 0, 100);
+        cargo = new Cargo(stockSlot.ProductId, quantity);
     }
 
     public void OnDrag(PointerEventData eventData)
     {
-        //Debug.Log("On Drag");
-        transform.position = Mouse.current.position.value;
+        transform.position = eventData.position;
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        //Debug.Log("End Drag");
-        transform.SetParent(iconParent);
+        transform.SetParent(iconParent, false);
+        image.rectTransform.anchoredPosition = stockSlot.Image.rectTransform.anchoredPosition;
         image.raycastTarget = true;
-        transform.position = stockSlot.Image.transform.position;
+    }
 
-        stockSlot.UpdateQuantityStock(cargo.Quantity);
+    public void TakeFromStock(int quantity)
+    {
+        stockSlot.UpdateQuantityStock(-quantity);
     }
 }

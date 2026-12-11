@@ -98,29 +98,24 @@ public class NavalUnit : Unit
         }
     }
 
-    public int AddCargo(int id, Cargo newCargo)
+    public int AddCargo(int slot, int productId, int quantity)
     {
-        //Debug.Log($"i:{id}, count:{cargoList.Count}");
-
-        if (cargoList.Count < cargoHoldNum) //a space left
-        {
-            cargoList.Add(new Cargo(newCargo.ProductID, newCargo.Quantity));
+        if (quantity <= 0 || slot < 0 || slot >= CargoHoldNum - passengers.Count)
             return 0;
-        }
-        //all cargo taken, check if there is space
-        else if (cargoList[id].ProductID == newCargo.ProductID)
-        {
-            cargoList[id].Quantity += newCargo.Quantity;
-            newCargo.Quantity = 0;
 
-            if (cargoList[id].Quantity > 100)
-            {
-                int cargoLeft = cargoList[id].Quantity - 100;
-                cargoList[id].Quantity = 100;
-                return cargoLeft;
-            }
+        if (slot < cargoList.Count)
+        {
+            Cargo stack = cargoList[slot];
+            if (stack.ProductID != productId)
+                return 0;
+
+            int loaded = Mathf.Clamp(100 - stack.Quantity, 0, quantity);
+            stack.Quantity += loaded;
+            return loaded;
         }
-        //Debug.Log("Added Cargo");
-        return newCargo.Quantity;
+
+        int added = Mathf.Min(quantity, 100);
+        cargoList.Add(new Cargo(productId, added));
+        return added;
     }
 }

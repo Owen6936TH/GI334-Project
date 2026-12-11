@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 public class UIManager : MonoBehaviour
 {
@@ -152,23 +153,109 @@ public class UIManager : MonoBehaviour
     private UnitDrag curUnitIcon; //current land Unit icon a player has selected
     public UnitDrag CurUnitIcon { get { return curUnitIcon; } set { curUnitIcon = value; } }
 
+    [Header("Management screen readouts")]
+    [SerializeField] private TMP_Text townCargoText;
+    [SerializeField] private TMP_Text europeCargoText;
+    [SerializeField] private TMP_Text townFeedback;
+    [SerializeField] private TMP_Text europeFeedback;
+    [SerializeField] private TMP_Text orderTitle;
+    [SerializeField] private GameObject europeBlockImage;
+
+    public bool HasOpenManagementDialog => orderPanel.activeSelf
+        || (townPanel.activeInHierarchy && professionPanel.activeSelf)
+        || (europePanel.activeInHierarchy && (purchaseShipPanel.activeSelf || trainUnitPanel.activeSelf));
+
     public static UIManager instance;
 
     void Awake()
     {
         instance = this;
+        MakeRosterScrollable(outsideTownParent);
+        MakeRosterScrollable(portShipsParent);
+        MakeRosterScrollable(europePortShipsParent);
+        MakeRosterScrollable(europePortUnitParent);
+        MakeRosterScrollable(toEuropeShipsParent);
+        MakeRosterScrollable(fromEuropeShipsParent);
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private static void MakeRosterScrollable(GameObject roster)
     {
-        
+        RectTransform content = (RectTransform)roster.transform;
+        var scroller = new GameObject(roster.name + " viewport", typeof(RectTransform),
+            typeof(RectMask2D), typeof(ScrollRect));
+        scroller.layer = roster.layer;
+        RectTransform viewport = (RectTransform)scroller.transform;
+        viewport.SetParent(content.parent, false);
+        viewport.SetSiblingIndex(content.GetSiblingIndex());
+        viewport.anchorMin = content.anchorMin;
+        viewport.anchorMax = content.anchorMax;
+        viewport.pivot = content.pivot;
+        viewport.sizeDelta = content.sizeDelta;
+        viewport.anchoredPosition = content.anchoredPosition;
+        float height = content.sizeDelta.y;
+
+        content.SetParent(viewport, false);
+        content.anchorMin = Vector2.up;
+        content.anchorMax = Vector2.one;
+        content.pivot = new Vector2(.5f, 1);
+        content.sizeDelta = new Vector2(0, height);
+        content.anchoredPosition = Vector2.zero;
+        content.gameObject.AddComponent<LayoutElement>().minHeight = height;
+        content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+        ScrollRect scroll = scroller.GetComponent<ScrollRect>();
+        scroll.viewport = viewport;
+        scroll.content = content;
+        scroll.horizontal = false;
+        scroll.movementType = ScrollRect.MovementType.Clamped;
+        scroll.scrollSensitivity = 30;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        
+        if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame
+            || DialogManager.instance.HasOpenDialog)
+            return;
+
+        if (orderPanel.activeSelf)
+            ToggleOrderPanel(false);
+        else if (europePanel.activeInHierarchy)
+        {
+            if (purchaseShipPanel.activeSelf)
+                TogglePurchasePanel(false);
+            else if (trainUnitPanel.activeSelf)
+                ToggleTrainPanel(false);
+            else
+                ToggleEuropePanel(false);
+        }
+        else if (townPanel.activeInHierarchy && !professionPanel.activeSelf)
+            ToggleTownPanel(false);
+    }
+
+    public void ShowManagementFeedback(string message)
+    {
+        (inEurope ? europeFeedback : townFeedback).text = message;
+    }
+
+    public void RefreshMarketPrices()
+    {
+        foreach (StockSlot slot in stockSlotsEurope)
+            slot.RefreshReadout();
+    }
+
+    private void UpdateCargoReadout(NavalUnit ship)
+    {
+        TMP_Text label = inEurope ? europeCargoText : townCargoText;
+        if (ship != null)
+        {
+            int slots = ship.CargoHoldNum - ship.Passengers.Count;
+            label.text = $"{ship.UnitName} hold  ·  {ship.CargoList.Count}/{slots} cargo slots";
+        }
+        else
+        {
+            label.text = inEurope ? "No ship in port. A docked ship is needed to trade."
+                : "No ship docked. Sail a ship to this colony to load goods.";
+        }
     }
 
     public void SetupHexSlots(Hex centerHex, Hex[] aroundHexes)
@@ -220,13 +307,15 @@ public class UIManager : MonoBehaviour
     {
         foreach (Unit unit in hex.UnitsInHex)
         {
-            if (unit.UnitType == UnitType.Land && unit.UnitStatus == UnitStatus.None)
+            if (unit != null && unit.Faction == hex.Town.Faction && unit.UnitType == UnitType.Land
+                && (unit.UnitStatus == UnitStatus.None || unit.UnitStatus == UnitStatus.ToBoard))
             {
                 GameObject unitObj = Instantiate(unitDragPrefab, outsideTownParent.transform);
                 allUnitDrags.Add(unitObj);
 
                 UnitDrag unitDrag = unitObj.GetComponent<UnitDrag>();
                 unitDrag.UnitInit((LandUnit)unit);
+                unitDrag.CheckStatusIcon();
             }
         }
     }
@@ -325,7 +414,7 @@ public class UIManager : MonoBehaviour
         if (currentSlot == null)
             return;
 
-        string s = string.Format("Select a profession for {0}", currentSlot.Hex.Labor.UnitName);
+        string s = $"Choose what {currentSlot.Hex.Labor.UnitName} will produce";
         labelQuestionText.text = s;
     }
 
@@ -344,10 +433,8 @@ public class UIManager : MonoBehaviour
             else
                 n = currentSlot.NormalYield[i];
 
-            string s = string.Format("{0} {1}",
-                n, GameManager.instance.ProductData[i].productName);
-
-            btnYieldTexts[i].text = s;
+            btnYieldTexts[i].text = $"+{n} {GameManager.instance.ProductData[i].productName} per turn";
+            btnYieldTexts[i].GetComponentInParent<Button>(includeInactive: true).interactable = n > 0;
         }
     }
 
@@ -364,16 +451,17 @@ public class UIManager : MonoBehaviour
 
     public void SelectYield(int i)//Link to Select Profession Button on UI
     {
-        Debug.Log($"Select: {i}");
+        if (currentSlot == null || currentSlot.NormalYield[i] <= 0)
+            return;
 
-        if (currentSlot != null)
-            currentSlot.SelectYield(i);
-
+        currentSlot.SelectYield(i);
+        int yield = currentSlot.ActualYield[i];
+        string product = GameManager.instance.ProductData[i].productName;
+        ShowManagementFeedback($"Assigned {currentSlot.Hex.Labor.UnitName} to produce {yield} {product} per turn.");
+        currentSlot = null;
         blockImage.SetActive(false);
         professionPanel.SetActive(false);
-
-        if (currentSlot.Hex.YieldID == 0)
-            UpdateTotalFoodIcons();
+        UpdateTotalFoodIcons();
     }
 
     public void SetupParentSpacing(int n, Transform parent, int iconWidth, int parentWidth)
@@ -410,7 +498,7 @@ public class UIManager : MonoBehaviour
 
         foodIconList.Clear();
 
-        foodText.text = GameManager.instance.CurTown.TotalYieldThisTurn[0].ToString();
+        foodText.text = $"Food per turn   {GameManager.instance.CurTown.TotalYieldThisTurn[0]}";
         foodText.gameObject.SetActive(true);
 
         for (int i = 0; i < GameManager.instance.CurTown.TotalYieldThisTurn[0]; i++)
@@ -434,7 +522,7 @@ public class UIManager : MonoBehaviour
     {
         for (int i = 0; i < stockSlots.Length; i++)
         {
-            stockSlots[i].StockInit(i, hex.Town, inEurope);
+            stockSlots[i].StockInit(i, hex.Town);
         }
     }
 
@@ -442,22 +530,23 @@ public class UIManager : MonoBehaviour
     {
         foreach (Unit unit in hex.UnitsInHex)
         {
-            if (unit.UnitType == UnitType.Naval)
+            if (unit is NavalUnit ship && ship != null && ship.Faction == hex.Town.Faction)
             {
                 GameObject unitObj = Instantiate(shipInPortPrefab, portShipsParent.transform);
                 allShipIcons.Add(unitObj);
 
                 ShipInPort shipIcon = unitObj.GetComponent<ShipInPort>();
-                shipIcon.UnitInit((NavalUnit)unit, false);
+                shipIcon.UnitInit(ship, false);
             }
         }
     }
 
     public void SetupCargoSlot(NavalUnit ship, CargoSlot[] cargoSlots)
     {
+        int visibleSlots = ship == null ? 0 : Mathf.Max(ship.CargoList.Count, ship.CargoHoldNum - ship.Passengers.Count);
         for (int i = 0; i < cargoSlots.Length; i++)
         {
-            if (i < ship.CargoHoldNum)
+            if (i < visibleSlots)
             {
                 cargoSlots[i].gameObject.SetActive(true);
                 cargoSlots[i].SlotInit(ship, i);
@@ -469,34 +558,14 @@ public class UIManager : MonoBehaviour
 
     private void SetupShipsCargoSlot(Hex hex)
     {
-        foreach (Unit unit in hex.UnitsInHex)
-        {
-            if (unit.UnitType == UnitType.Naval)
-            {
-                //first ship
-                NavalUnit firstShip = unit.gameObject.GetComponent<NavalUnit>();
-                SetupCargoSlot(firstShip, cargoSlots);
-                UpdateCargoSlots(firstShip, cargoSlots);
-
-                break;
-            }
-        }
+        NavalUnit firstShip = hex.UnitsInHex.Find(unit => unit is NavalUnit ship && ship != null
+            && ship.Faction == hex.Town.Faction) as NavalUnit;
+        SetupSelectedShipsCargoSlot(firstShip);
     }
 
     private void SetupShipsCargoSlotEurope(List<NavalUnit> ships)
     {
-        foreach (Unit unit in ships)
-        {
-            if (unit.UnitType == UnitType.Naval)
-            {
-                //first ship
-                NavalUnit firstShip = unit.gameObject.GetComponent<NavalUnit>();
-                SetupCargoSlot(firstShip, cargoSlotsEurope);
-                UpdateCargoSlots(firstShip, cargoSlotsEurope);
-
-                break;
-            }
-        }
+        SetupSelectedShipsCargoSlotEurope(ships.Find(ship => ship != null));
     }
 
     public void SetupStockSlotsEurope()
@@ -526,10 +595,8 @@ public class UIManager : MonoBehaviour
 
     public void ToggleStockDragRaycast(bool flag)
     {
-        foreach (StockSlot slot in stockSlots)
-        {
+        foreach (StockSlot slot in inEurope ? stockSlotsEurope : stockSlots)
             slot.ToggleRayCastStockDrag(flag);
-        }
     }
 
     private void DeleteAllCargoDragsInSlots(CargoSlot[] cargoSlots)
@@ -547,8 +614,11 @@ public class UIManager : MonoBehaviour
     public void UpdateCargoSlots(NavalUnit ship, CargoSlot[] cargoSlots) //Update icon in ship's hold
     {
         DeleteAllCargoDragsInSlots(cargoSlots);
+        UpdateCargoReadout(ship);
+        if (ship == null)
+            return;
 
-        for (int i = 0; i < ship.CargoList.Count; i++)
+        for (int i = 0; i < Mathf.Min(ship.CargoList.Count, cargoSlots.Length); i++)
         {
             GameObject cargoDragObj =
                 Instantiate(cargoDragPrefab, cargoSlots[i].transform.position, Quaternion.identity, cargoSlots[i].transform);
@@ -643,12 +713,12 @@ public class UIManager : MonoBehaviour
 
     public void UpdateMoneyText()
     {
-        moneyText.text = $"{GameManager.instance.PlayerFaction.Money}";
+        moneyText.text = $"{GameManager.instance.PlayerFaction.Money:N0} gold";
     }
 
     public void UpdateMoneyEuropeText()
     {
-        moneyEuropeText.text = $"{GameManager.instance.PlayerFaction.Money}";
+        moneyEuropeText.text = $"{GameManager.instance.PlayerFaction.Money:N0} gold";
     }
 
     private void SetupShipsFromEurope(List<ShipInTransit> shipsToEU)
@@ -695,26 +765,40 @@ public class UIManager : MonoBehaviour
     //Setup selected ship's cargo slot in New World
     public void SetupSelectedShipsCargoSlot(NavalUnit ship)
     {
-        SetupCargoSlot(ship, cargoSlots);
-        UpdateCargoSlots(ship, cargoSlots);
+        SelectCargoShip(ship, cargoSlots, allShipIcons);
     }
 
     //Setup selected ship's cargo slot in Europe
     public void SetupSelectedShipsCargoSlotEurope(NavalUnit ship)
     {
-        SetupCargoSlot(ship, cargoSlotsEurope);
-        UpdateCargoSlots(ship, cargoSlotsEurope);
+        SelectCargoShip(ship, cargoSlotsEurope, allShipInEuropeIcons);
+    }
+
+    private void SelectCargoShip(NavalUnit ship, CargoSlot[] slots, List<GameObject> shipIcons)
+    {
+        SetupCargoSlot(ship, slots);
+        UpdateCargoSlots(ship, slots);
+        foreach (GameObject icon in shipIcons)
+        {
+            ShipInPort berth = icon.GetComponent<ShipInPort>();
+            berth.SetSelected(ship != null && berth.NavalUnit == ship);
+        }
     }
 
     public void TogglePurchasePanel(bool flag)
     {
         purchaseShipPanel.SetActive(flag);
+        UpdateEuropeBlock();
     }
 
     public void AddNewShipInEurope(int i)
     {
         if (!GameManager.instance.CheckShipPriceAndMoney(i))
+        {
+            TogglePurchasePanel(false);
+            ShowManagementFeedback($"You need {GameManager.instance.NavalUnitData[i].price:N0} gold for this ship.");
             return;
+        }
 
         NavalUnit ship = GameManager.instance.GenerateHiddenShip(i);
         EuropeManager.instance.ShipsInEurope.Add(ship);
@@ -733,21 +817,25 @@ public class UIManager : MonoBehaviour
         TogglePurchasePanel(false);
 
         SetupSelectedShipsCargoSlotEurope(ship);
+        ShowManagementFeedback($"{ship.UnitName} is ready at the European port.");
     }
 
     public void ToggleOrderPanel(bool flag)
     {
-        blockImage.SetActive(flag);
+        if (flag && curLandUnit != null)
+            orderTitle.text = curLandUnit.UnitName;
         orderPanel.SetActive(flag);
+        if (townPanel.activeInHierarchy)
+            blockImage.SetActive(flag || professionPanel.activeSelf);
+        UpdateEuropeBlock();
     }
 
     public void CheckShipArriveWithPassenger(Hex hex)
     {
         foreach (Unit unit in hex.UnitsInHex)
         {
-            if (unit.UnitType == UnitType.Naval)
+            if (unit is NavalUnit ship && ship != null && ship.Faction == hex.Town.Faction)
             {
-                NavalUnit ship = (NavalUnit)unit;
                 GameManager.instance.CheckPassengerArriving(ship);
             }
         }
@@ -803,6 +891,7 @@ public class UIManager : MonoBehaviour
             case 0:
                 curLandUnit.UnitStatus = UnitStatus.None;
                 curUnitIcon.CheckStatusIcon();
+                ShowManagementFeedback($"{curLandUnit.UnitName} will board the next ship with room.");
                 break;
             case 1:
                 curLandUnit.UnitStatus = UnitStatus.ToBoard;
@@ -827,12 +916,23 @@ public class UIManager : MonoBehaviour
     public void ToggleTrainPanel(bool flag)
     {
         trainUnitPanel.SetActive(flag);
+        UpdateEuropeBlock();
+    }
+
+    private void UpdateEuropeBlock()
+    {
+        europeBlockImage.SetActive(europePanel.activeInHierarchy
+            && (orderPanel.activeSelf || purchaseShipPanel.activeSelf || trainUnitPanel.activeSelf));
     }
 
     public void CreateUnitDragInEuropePort(int i) //Map with Train Each Unit Button
     {
         if (!GameManager.instance.CheckLandUnitPriceAndMoney(i))
+        {
+            ToggleTrainPanel(false);
+            ShowManagementFeedback($"You need {GameManager.instance.LandUnitData[i].price:N0} gold for this worker.");
             return;
+        }
 
         LandUnit landUnit = GameManager.instance.GenerateLandUnitInEurope(i);
         EuropeManager.instance.LandUnitsInEurope.Add(landUnit);
@@ -846,6 +946,7 @@ public class UIManager : MonoBehaviour
         GameManager.instance.PayUnitPrice(i);
         UpdateMoneyEuropeText();
         ToggleTrainPanel(false);
+        ShowManagementFeedback($"{landUnit.UnitName} is waiting at the European port.");
     }
 
     public void SetupUnitDragInEuropePort()

@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using UnityEngine.InputSystem;
 
 public class ShipDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
@@ -28,13 +27,13 @@ public class ShipDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
     public void OnDrag(PointerEventData eventData)
     {
         //Debug.Log("On Drag");
-        transform.position = Mouse.current.position.value;
+        transform.position = eventData.position;
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
         //Debug.Log("End Drag");
-        transform.SetParent(iconParent);
+        transform.SetParent(iconParent, false);
         shipImage.raycastTarget = true;
         transform.position = iconParent.position;
     }

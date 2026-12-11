@@ -146,7 +146,8 @@ public class GameManager : MonoBehaviour
     public bool HasOpenDialog => DialogManager.instance != null && DialogManager.instance.HasOpenDialog;
     public bool IsResolvingPlayerAction => pendingPlayerCombats > 0
         || (playerFaction != null && playerFaction.Units.Exists(static unit => unit != null && unit.IsMoving));
-    public bool CanUseTurnControls => playerTurn && playerFaction != null && !HasOpenDialog && !IsResolvingPlayerAction;
+    public bool CanUseTurnControls => playerTurn && playerFaction != null && !HasOpenDialog
+        && !IsResolvingPlayerAction && (UIManager.instance == null || !UIManager.instance.HasOpenManagementDialog);
     public bool CanUseMapControls => IsMapOpen && CanUseTurnControls;
     public Unit SelectedMapUnit => IsSelectableMapUnit(curUnit) ? curUnit : null;
     public bool CanSelectNextUnit

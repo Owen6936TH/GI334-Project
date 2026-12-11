@@ -37,6 +37,9 @@ public class CameraController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (GameManager.instance != null && !GameManager.instance.IsMapOpen)
+            return;
+
         MoveByKB();
         ZoomInOut();
     }

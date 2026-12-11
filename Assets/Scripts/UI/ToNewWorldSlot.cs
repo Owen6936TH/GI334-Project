@@ -19,9 +19,8 @@ public class ToNewWorldSlot : MonoBehaviour, IDropHandler
     {
         //Debug.Log("On Drop - Out Town");
 
-        GameObject unitObj = eventData.pointerDrag;
-        ShipDrag shipDrag = unitObj.GetComponent<ShipDrag>();
-        if (shipDrag == null)
+        if (eventData.pointerDrag == null || !eventData.pointerDrag.TryGetComponent(out ShipDrag shipDrag)
+            || !EUMgr.ShipsInEurope.Contains(shipDrag.Ship))
             return;
 
         EUMgr.CheckIfPassengerInEuropeReadyToBoardShip(shipDrag.Ship);
@@ -29,5 +28,6 @@ public class ToNewWorldSlot : MonoBehaviour, IDropHandler
 
         UIMgr.DestroyOldUnitDrag();
         UIMgr.SetupUnitDragInEuropePort();
+        UIMgr.ShowManagementFeedback($"{shipDrag.Ship.UnitName} departed with {shipDrag.Ship.Passengers.Count} passengers.");
     }
 }
