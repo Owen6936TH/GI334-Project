@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class DialogManager : MonoBehaviour
 {
@@ -10,6 +11,11 @@ public class DialogManager : MonoBehaviour
 
     [SerializeField]
     private GameObject[] eventPanels;
+
+    [Header("Royal commission")]
+    [SerializeField] private Image royalCommissionImage;
+    [SerializeField] private Sprite royalCommission;
+    [SerializeField] private Sprite englishRoyalCommission;
 
     public bool HasOpenDialog =>
         System.Array.Exists(dialogs, static dialog => dialog != null && dialog.gameObject.activeInHierarchy)
@@ -158,9 +164,15 @@ public class DialogManager : MonoBehaviour
 
     public void ShowFirstKingQuestDialogText()
     {
+        if (royalCommissionImage != null)
+        {
+            bool isEngland = GameManager.instance.PlayerFaction.Nation == Nation.England;
+            royalCommissionImage.sprite = isEngland ? englishRoyalCommission : royalCommission;
+        }
+
         ToggleKingDialog(true);
-        string text = "Establish few colonies and sell these raw materials to our market: <color=yellow>Sugar</color>," +
-            " <color=yellow>Tobacco</color> and <color=yellow>Cotton</color>.";
+        string text = "Establish few colonies and sell these raw materials to our market: <color=#EFCC92>Sugar</color>," +
+            " <color=#EFCC92>Tobacco</color> and <color=#EFCC92>Cotton</color>.";
         dialogs[5].ShowNotiText(text);
     }
     #endregion
