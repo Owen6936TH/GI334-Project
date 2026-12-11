@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 
 public enum UnitType
 {
@@ -46,6 +45,8 @@ public class Unit : MonoBehaviour, IPointerClickHandler
     [SerializeField]
     protected int movePointMax;
     public int MovePointMax { get { return movePointMax; } }
+
+    public bool HasMovePointsFor(Hex hex) => movePoint >= hex.MoveCost;
 
     [SerializeField]
     protected Faction faction;
@@ -128,42 +129,14 @@ public class Unit : MonoBehaviour, IPointerClickHandler
         {
             MoveToHex();
         }
-
-        if (Keyboard.current.enterKey.wasPressedThisFrame && this == gameMgr.CurUnit && CanEnterTown)
-            gameMgr.SetupCurrentTown(curHex.Town);
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        //Debug.Log("Mouse Click");
         if (eventData.button == PointerEventData.InputButton.Left)
-        {
-            if (faction == gameMgr.PlayerFaction)
-            {
-                gameMgr.SelectPlayerUnit(this);
-            }
-        }
-
-        if (eventData.button == PointerEventData.InputButton.Right && gameMgr.CurUnit != null)
-        {
-            if (gameMgr.CheckIfHexIsAdjacent(gameMgr.CurUnit.CurHex, curHex))
-            {
-                if (faction == gameMgr.PlayerFaction)//same side unit
-                    gameMgr.CurUnit.PrepareMoveToHex(curHex);
-                else//diff side unit
-                {
-                    Debug.Log($"{gameMgr.CurUnit} Attacks {unitName}");
-
-                    if (curHex.MoveCost > gameMgr.CurUnit.MovePoint)
-                        return;
-
-                    if (faction.AtPeaceWithPlayer == false)//normal attack
-                        gameMgr.CurUnit.AttackUnit(curHex, this);
-                    else//declare war
-                        gameMgr.ToAttackNationAtPeace(this);
-                }
-            }
-        }
+            gameMgr?.TrySelectMapUnit(this);
+        else if (eventData.button == PointerEventData.InputButton.Right)
+            gameMgr?.IssueMapOrder(curHex, this);
     }
 
     public void SetupPosition(Hex hex)
@@ -201,7 +174,7 @@ public class Unit : MonoBehaviour, IPointerClickHandler
         //Debug.Log($"MoveCost-{target.MoveCost}");
         //Debug.Log($"UnitMovementP-{movePoint}");
 
-        if (target.MoveCost > movePoint)
+        if (!HasMovePointsFor(target))
             return;
 
         isMoving = true;
@@ -230,7 +203,7 @@ public class Unit : MonoBehaviour, IPointerClickHandler
         if (faction == gameMgr.PlayerFaction)
         {
             gameMgr.ClearDarkFogAroundUnit(this);
-            ToggleBorder(true, Color.green);
+            ToggleBorder(true, GameManager.SelectionColor);
         }
         gameMgr.HideOtherLandUnits(this);
     }
@@ -260,7 +233,7 @@ public class Unit : MonoBehaviour, IPointerClickHandler
         //Debug.Log($"UnitMovementP-{movePoint}");
         //Debug.Log("Attack");
 
-        if (target.MoveCost > movePoint)
+        if (!HasMovePointsFor(target))
             return;
 
         //isMoving = true;

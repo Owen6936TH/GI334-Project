@@ -81,28 +81,9 @@ public class Town : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        //Debug.Log("Mouse Click");
         if (eventData.button == PointerEventData.InputButton.Left)
-        {
-            if (faction == gameManager.PlayerFaction)
-                gameManager.SetupCurrentTown(this);
-        }
-
-        if (eventData.button == PointerEventData.InputButton.Right && gameManager.CurUnit != null)
-        {
-            //Debug.Log($"To Move Hex:{curHex.X}, {curHex.Y}");
-            if (gameManager.CheckIfHexIsAdjacent(gameManager.CurUnit.CurHex, curHex))
-            {
-                if (faction == gameManager.PlayerFaction)//same side unit
-                {
-                    //Debug.Log("True");
-                    gameManager.CurUnit.PrepareMoveToHex(curHex);
-                }
-                else//diff side unit
-                {
-                    //Debug.Log($"{gameMgr.CurUnit} Attacks {townName}");
-                }
-            }
-        }
+            gameManager.SetupCurrentTown(this);
+        else if (eventData.button == PointerEventData.InputButton.Right)
+            gameManager.IssueMapOrder(curHex);
     }
 }

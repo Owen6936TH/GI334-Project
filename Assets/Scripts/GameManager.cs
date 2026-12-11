@@ -1,11 +1,20 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+public enum MapAction
+{
+    None,
+    Move,
+    Board,
+    Land,
+    Attack
+}
+
 public class GameManager : MonoBehaviour
 {
+    public static readonly Color SelectionColor = new Color32(244, 199, 119, 255);
     [SerializeField]
     private Grid grid;
 
@@ -130,6 +139,33 @@ public class GameManager : MonoBehaviour
     private bool firstTimeMakeLandfall = false;
     public bool FirstTimeMakeLandfall { get { return firstTimeMakeLandfall; } set { firstTimeMakeLandfall = value; } }
 
+    private int pendingPlayerCombats;
+
+    public bool IsMapOpen => UIManager.instance != null && !UIManager.instance.InEurope
+        && !UIManager.instance.TownPanel.activeInHierarchy;
+    public bool HasOpenDialog => DialogManager.instance != null && DialogManager.instance.HasOpenDialog;
+    public bool IsResolvingPlayerAction => pendingPlayerCombats > 0
+        || (playerFaction != null && playerFaction.Units.Exists(static unit => unit != null && unit.IsMoving));
+    public bool CanUseTurnControls => playerTurn && playerFaction != null && !HasOpenDialog && !IsResolvingPlayerAction;
+    public bool CanUseMapControls => IsMapOpen && CanUseTurnControls;
+    public Unit SelectedMapUnit => IsSelectableMapUnit(curUnit) ? curUnit : null;
+    public bool CanSelectNextUnit
+    {
+        get
+        {
+            if (playerFaction == null)
+                return false;
+
+            foreach (Unit unit in playerFaction.Units)
+            {
+                if (unit != curUnit && IsSelectableMapUnit(unit))
+                    return true;
+            }
+
+            return false;
+        }
+    }
+
     public static GameManager instance;
 
     void Awake()
@@ -156,17 +192,30 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Keyboard.current.iKey.wasPressedThisFrame)
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null)
+            return;
+
+        if (keyboard.iKey.wasPressedThisFrame)
             ToggleHexText();
 
-        if (Keyboard.current.tabKey.wasPressedThisFrame)
+        if (keyboard.tabKey.wasPressedThisFrame)
             SelectNextPlayerUnit();
 
-        if (Keyboard.current.backspaceKey.wasPressedThisFrame)
+        if (keyboard.backspaceKey.wasPressedThisFrame)
             Endturn();
 
-        if (Keyboard.current.eKey.wasPressedThisFrame)
+        if (keyboard.eKey.wasPressedThisFrame)
             EuropePanel();
+
+        if (keyboard.enterKey.wasPressedThisFrame)
+            OpenSelectedTown();
+
+        if (keyboard.pKey.wasPressedThisFrame)
+            OrderPioneer(false);
+
+        if (keyboard.bKey.wasPressedThisFrame)
+            OrderPioneer(true);
     }
 
     private void GenerateAllHexes()
@@ -279,7 +328,7 @@ public class GameManager : MonoBehaviour
     public void ShowToggleBorder(Unit unit)
     {
         if (unit.Faction == playerFaction)
-            unit.ToggleBorder(true, Color.green);
+            unit.ToggleBorder(true, SelectionColor);
         else
             unit.ToggleBorder(true, Color.red);
     }
@@ -343,6 +392,85 @@ public class GameManager : MonoBehaviour
         HideOtherLandUnits(curUnit);
         FocusPlayerUnit(curUnit);
         //Debug.Log(curUnit);
+    }
+
+    public void TrySelectMapUnit(Unit unit)
+    {
+        if (CanUseMapControls && IsSelectableMapUnit(unit) && unit.Faction == playerFaction)
+            SelectPlayerUnit(unit);
+    }
+
+    private static bool IsSelectableMapUnit(Unit unit) => unit != null && unit.CurHex != null
+        && unit.UnitStatus != UnitStatus.Hidden && unit.UnitStatus != UnitStatus.WorkInField
+        && unit.UnitStatus != UnitStatus.WorkInTown
+        && (unit.UnitStatus != UnitStatus.OnBoard
+            || (unit is LandUnit passenger && passenger.TransportShip != null && passenger.TransportShip.CurHex != null));
+
+    public MapAction GetMapAction(Unit unit, Hex hex, out Unit defender)
+    {
+        defender = null;
+        if (unit == null || unit.IsMoving || hex == null
+            || (unit.UnitStatus != UnitStatus.None && unit.UnitStatus != UnitStatus.OnBoard
+                && unit.UnitStatus != UnitStatus.Fortified))
+            return MapAction.None;
+
+        defender = HexCalculator.CheckIfThisHexHasOtherFactionUnit(hex, unit.Faction);
+        if (defender != null)
+            return MapAction.Attack;
+
+        if (hex.Town != null && hex.Town.Faction != unit.Faction)
+            return MapAction.None;
+
+        if (unit.UnitType == UnitType.Naval)
+            return hex.HexType == HexType.Ocean || (hex.Town != null && hex.Town.Faction == unit.Faction)
+                ? MapAction.Move : MapAction.None;
+
+        if (hex.HexType != HexType.Ocean)
+            return unit.UnitStatus == UnitStatus.OnBoard ? MapAction.Land : MapAction.Move;
+
+        return unit.UnitStatus != UnitStatus.OnBoard && CheckIfHexHasOurShipToBoard(hex) != null
+            ? MapAction.Board : MapAction.None;
+    }
+
+    public void IssueMapOrder(Hex hex, Unit clickedUnit = null)
+    {
+        if (!CanUseMapControls || !IsSelectableMapUnit(curUnit) || !CheckIfHexIsAdjacent(curUnit.CurHex, hex))
+            return;
+
+        MapAction action = GetMapAction(curUnit, hex, out Unit defender);
+        if (action == MapAction.None || !curUnit.HasMovePointsFor(hex))
+            return;
+
+        if (action != MapAction.Attack)
+        {
+            curUnit.PrepareMoveToHex(hex);
+            return;
+        }
+
+        if (clickedUnit != null && clickedUnit.CurHex == hex && clickedUnit.Faction != curUnit.Faction)
+            defender = clickedUnit;
+
+        if (defender.Faction.AtPeaceWithPlayer)
+            ToAttackNationAtPeace(defender);
+        else
+            curUnit.AttackUnit(hex, defender);
+    }
+
+    public void OrderPioneer(bool build)
+    {
+        if (!CanUseMapControls || curUnit is not LandUnit pioneer)
+            return;
+
+        if (build)
+            pioneer.BuildSettlement();
+        else
+            pioneer.ClearingLand();
+    }
+
+    public void OpenSelectedTown()
+    {
+        if (curUnit != null && curUnit.CanEnterTown)
+            SetupCurrentTown(curUnit.CurHex.Town);
     }
 
     public bool CheckIfHexIsAdjacent(Hex centerHex, Hex targetHex)
@@ -467,15 +595,22 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private void SelectNextPlayerUnit()
+    public void SelectNextPlayerUnit()
     {
-        List<Unit> units = playerFaction.Units;
-        units.RemoveAll(unit => unit == null);
-        if (units.Count == 0)
+        if (!CanUseMapControls)
             return;
 
-        int nextIndex = (units.IndexOf(curUnit) + 1) % units.Count;
-        SelectPlayerUnit(units[nextIndex]);
+        List<Unit> units = playerFaction.Units;
+        int currentIndex = units.IndexOf(curUnit);
+        for (int offset = 1; offset <= units.Count; offset++)
+        {
+            Unit unit = units[(currentIndex + offset) % units.Count];
+            if (unit == curUnit || !IsSelectableMapUnit(unit))
+                continue;
+
+            SelectPlayerUnit(unit);
+            return;
+        }
     }
 
     public void GenerateTown(Faction faction, Hex curHex)
@@ -594,7 +729,7 @@ public class GameManager : MonoBehaviour
 
     public void SelectPlayerFirstUnit()
     {
-        Unit firstUnit = playerFaction.Units.Find(unit => unit != null);
+        Unit firstUnit = playerFaction.Units.Find(IsSelectableMapUnit);
         if (firstUnit != null)
         {
             SelectPlayerUnit(firstUnit);
@@ -605,7 +740,7 @@ public class GameManager : MonoBehaviour
 
     public void Endturn()
     {
-        if (playerTurn == false)
+        if (!CanUseTurnControls)
             return;
 
         if (curUnit != null)
@@ -626,9 +761,8 @@ public class GameManager : MonoBehaviour
     {
         foreach (Unit unit in hex.UnitsInHex)
         {
-            if (unit.UnitType == UnitType.Naval && unit.Faction == playerFaction)
+            if (unit is NavalUnit ship && ship != null && ship.Faction == playerFaction)
             {
-                NavalUnit ship = (NavalUnit)unit;
                 if (ship.Passengers.Count < ship.CargoHoldNum)
                     return ship;
             }
@@ -638,6 +772,9 @@ public class GameManager : MonoBehaviour
 
     public void SetupCurrentTown(Town town)//setup town panel
     {
+        if (!CanUseMapControls || town == null || town.Faction != playerFaction)
+            return;
+
         curTown = town;
         Hex[] aroundHexes = HexCalculator.GetHexAroundToArray(allHexes, curTown.CurHex);
 
@@ -701,7 +838,8 @@ public class GameManager : MonoBehaviour
 
     public void EuropePanel()
     {
-        UIManager.instance.CheckEuropePanel();
+        if (CanUseTurnControls)
+            UIManager.instance.CheckEuropePanel();
     }
 
     public void CheckShipToEurope()
@@ -851,9 +989,12 @@ public class GameManager : MonoBehaviour
             DialogManager.instance.ShowScoutCombatResult(winner, loser);
     }
 
-    private IEnumerator ShowUnitDies(float seconds, Unit winner, Unit loser)
+    private IEnumerator ShowUnitDies(float seconds, Unit winner, Unit loser, bool involvesPlayer)
     {
         yield return new WaitForSeconds(seconds);
+        if (involvesPlayer)
+            pendingPlayerCombats--;
+
         Debug.Log("Hide Combat Dialog");
         DialogManager.instance.ToggleCombatPanel(false);
 
@@ -871,12 +1012,16 @@ public class GameManager : MonoBehaviour
     {
         DialogManager.instance.CombatAnalysisInit(attacker, defender);
 
-        if (attacker.Faction == playerFaction || defender.Faction == playerFaction)
+        bool involvesPlayer = attacker.Faction == playerFaction || defender.Faction == playerFaction;
+        if (involvesPlayer)
+        {
+            pendingPlayerCombats++;
             StartCoroutine(ShowCasualtyReportWait(0.5f));
+        }
 
         CalculateCombatLogic(attacker, defender);
 
-        StartCoroutine(ShowUnitDies(4f, winner, loser));
+        StartCoroutine(ShowUnitDies(4f, winner, loser, involvesPlayer));
     }
 
     public void ShowFirstKingDialogText()

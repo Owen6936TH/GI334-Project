@@ -248,27 +248,8 @@ public class Hex : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (eventData.button == PointerEventData.InputButton.Right && gameMgr.CurUnit != null)
-        {
-            //Debug.Log($"Right Click-Hex:{x}, {y}");
-            if (gameMgr.CheckIfHexIsAdjacent(gameMgr.CurUnit.CurHex, this))
-            {
-                //Debug.Log("Adjacent-True");
-
-                Unit target = 
-                    HexCalculator.CheckIfThisHexHasOtherFactionUnit(this, gameMgr.CurUnit.Faction);
-                
-                if (target != null)
-                {
-                    if (target.Faction.AtPeaceWithPlayer == false)//normal attack
-                        gameMgr.CurUnit.AttackUnit(target.CurHex, target);
-                    else//declare war
-                        gameMgr.ToAttackNationAtPeace(target);
-                }
-                else
-                    gameMgr.CurUnit.PrepareMoveToHex(this);
-            }
-        }
+        if (eventData.button == PointerEventData.InputButton.Right)
+            gameMgr?.IssueMapOrder(this);
     }
 
     public void ClearForest()

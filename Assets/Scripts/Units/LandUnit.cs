@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public enum LandUnitType
 {
@@ -34,7 +33,7 @@ public enum LandUnitType
 
 public class LandUnit : Unit
 {
-    private const int PioneerToolsCost = 20;
+    public const int PioneerToolsCost = 20;
     [SerializeField]
     private LandUnitType landUnitType;
     public LandUnitType LandUnitType { get { return landUnitType; } set { landUnitType = value; } }
@@ -71,24 +70,6 @@ public class LandUnit : Unit
     void Start()
     {
         
-    }
-
-    // Update is called once per frame
-    protected override void Update()
-    {
-        base.Update();
-
-        if (Keyboard.current.bKey.wasPressedThisFrame)
-        {
-            if (this == gameMgr.CurUnit)
-                BuildSettlement();
-        }
-
-        if (Keyboard.current.pKey.wasPressedThisFrame)
-        {
-            if (this == gameMgr.CurUnit)
-                ClearingLand();
-        }
     }
 
     public void UnitInit(GameManager gameMgr, UIManager uiMgr, Faction fact, LandUnitData data)

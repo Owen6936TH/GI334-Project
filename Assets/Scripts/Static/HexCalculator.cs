@@ -252,7 +252,7 @@ public static class HexCalculator
     {
         foreach (Unit u in hex.UnitsInHex)
         {
-            if (u.Faction != faction)
+            if (u != null && u.Faction != faction)
                 return u;
         }
         return null;
