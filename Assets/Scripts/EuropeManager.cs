@@ -95,7 +95,13 @@ public class EuropeManager : MonoBehaviour
                 //Passenger arrives Europe
                 foreach (LandUnit passenger in shipInTransit.Ship.Passengers)
                 {
+                    if (passenger.CurHex != null)
+                        passenger.CurHex.UnitsInHex.RemoveAll(unit => unit == passenger);
+
+                    passenger.CurHex = null;
                     passenger.UnitStatus = UnitStatus.None;
+                    passenger.gameObject.SetActive(false);
+                    passenger.LeaveTransportShip();
                     landUnitsInEurope.Add(passenger);
                 }
                 shipInTransit.Ship.Passengers.Clear();

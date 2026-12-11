@@ -748,7 +748,7 @@ public class UIManager : MonoBehaviour
             if (unit.UnitType == UnitType.Naval)
             {
                 NavalUnit ship = (NavalUnit)unit;
-                GameManager.instance.CheckPassengerArriving(ship, hex, ship.Faction);
+                GameManager.instance.CheckPassengerArriving(ship);
             }
         }
     }

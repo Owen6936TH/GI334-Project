@@ -124,8 +124,13 @@ public class LandUnit : Unit
     private void MakeLandFall()
     {
         unitStatus = UnitStatus.None;
-        gameObject.transform.parent = faction.UnitParent.transform;
         transportShip.Passengers.Remove(this);
+        LeaveTransportShip();
+    }
+
+    public void LeaveTransportShip()
+    {
+        transform.SetParent(faction.UnitParent);
         transportShip = null;
     }
 

@@ -144,7 +144,7 @@ public class Unit : MonoBehaviour, IPointerClickHandler
             }
         }
 
-        if (eventData.button == PointerEventData.InputButton.Right)
+        if (eventData.button == PointerEventData.InputButton.Right && gameMgr.CurUnit != null)
         {
             if (gameMgr.CheckIfHexIsAdjacent(gameMgr.CurUnit.CurHex, curHex))
             {

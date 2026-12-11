@@ -95,11 +95,10 @@ public class DialogManager : MonoBehaviour
     public void AttackAfterDeclareWar()
     {
         ToggleArmyDialog(false);
-        if (GameManager.instance.CurTarget != null)
-        {
-            Unit defender = GameManager.instance.CurTarget;
-            GameManager.instance.CurUnit.AttackUnit(defender.CurHex, defender);
-        }
+        Unit attacker = GameManager.instance.CurUnit;
+        Unit defender = GameManager.instance.CurTarget;
+        if (attacker != null && defender != null && defender.CurHex != null)
+            attacker.AttackUnit(defender.CurHex, defender);
     }
 
     public void ShowArmyCombatResult(Unit winner, Unit loser)

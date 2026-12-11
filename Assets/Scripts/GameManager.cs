@@ -316,6 +316,9 @@ public class GameManager : MonoBehaviour
 
     public void SelectPlayerUnit(Unit unit)
     {
+        if (unit == null)
+            return;
+
         if (curUnit != null)
         {
             ClearToggleBorder(curUnit);
@@ -325,7 +328,8 @@ public class GameManager : MonoBehaviour
                 curUnit.gameObject.SetActive(false);
         }
 
-        if (unit.UnitType == UnitType.Land && unit.UnitStatus != UnitStatus.WorkInField && unit.UnitStatus != UnitStatus.Hidden)
+        if (unit.CurHex != null && unit.UnitType == UnitType.Land
+            && unit.UnitStatus != UnitStatus.WorkInField && unit.UnitStatus != UnitStatus.Hidden)
         {
             unit.gameObject.SetActive(true);
             unit.SetUnitToFrontLayerOrder();
@@ -333,7 +337,7 @@ public class GameManager : MonoBehaviour
 
         curUnit = unit;
 
-        if (unit.UnitStatus != UnitStatus.Hidden)
+        if (unit.CurHex != null && unit.UnitStatus != UnitStatus.Hidden)
             CameraController.instance.MoveCamera(curUnit.transform.position);
 
         HideOtherLandUnits(curUnit);
@@ -343,6 +347,9 @@ public class GameManager : MonoBehaviour
 
     public bool CheckIfHexIsAdjacent(Hex centerHex, Hex targetHex)
     {
+        if (centerHex == null || targetHex == null)
+            return false;
+
         List<Hex> adjHexes = HexCalculator.GetHexAround(allHexes, centerHex);
 
         return (adjHexes.Contains(targetHex)) ? true : false;
@@ -460,30 +467,15 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private int FindIndexOfCurUnit()
-    {
-        if (playerFaction.Units.Contains(curUnit))
-        {
-            for (int i = 0; i < playerFaction.Units.Count; i++)
-            {
-                if (curUnit == playerFaction.Units[i])
-                    return i;
-            }
-            return -1;
-        }
-        else
-            return -1;
-    }
-
     private void SelectNextPlayerUnit()
     {
-        int i = FindIndexOfCurUnit();
-        i++;
+        List<Unit> units = playerFaction.Units;
+        units.RemoveAll(unit => unit == null);
+        if (units.Count == 0)
+            return;
 
-        if (i >= playerFaction.Units.Count)
-            i = 0;
-
-        SelectPlayerUnit(playerFaction.Units[i]);
+        int nextIndex = (units.IndexOf(curUnit) + 1) % units.Count;
+        SelectPlayerUnit(units[nextIndex]);
     }
 
     public void GenerateTown(Faction faction, Hex curHex)
@@ -602,11 +594,12 @@ public class GameManager : MonoBehaviour
 
     public void SelectPlayerFirstUnit()
     {
-        if (playerFaction.Units.Count > 0)
+        Unit firstUnit = playerFaction.Units.Find(unit => unit != null);
+        if (firstUnit != null)
         {
-            Unit firstUnit = playerFaction.Units[0];
             SelectPlayerUnit(firstUnit);
-            CameraController.instance.MoveCamera(firstUnit.CurPos);
+            if (firstUnit.CurHex != null && firstUnit.UnitStatus != UnitStatus.Hidden)
+                CameraController.instance.MoveCamera(firstUnit.CurPos);
         }
     }
 
@@ -678,27 +671,24 @@ public class GameManager : MonoBehaviour
 
     public void HideOtherLandUnits(Unit thisUnit)
     {
-        if (thisUnit.CurHex == null)
+        if (thisUnit == null || thisUnit.CurHex == null)
             return;
 
         foreach (Unit other in thisUnit.CurHex.UnitsInHex)
         {
-            if (other.UnitType == UnitType.Land && other.Faction == playerFaction)
-            {
-                if (other != thisUnit)
-                    other.gameObject.SetActive(false);
-            }
+            if (other != null && other != thisUnit && other.UnitType == UnitType.Land && other.Faction == playerFaction)
+                other.gameObject.SetActive(false);
         }
     }
 
     public void ShowOtherLandUnits(Unit thisUnit)
     {
-        if (thisUnit.CurHex == null)
+        if (thisUnit == null || thisUnit.CurHex == null)
             return;
 
         foreach (Unit other in thisUnit.CurHex.UnitsInHex)
         {
-            if (other.UnitType == UnitType.Land && other.Faction == playerFaction)
+            if (other != null && other.UnitType == UnitType.Land && other.Faction == playerFaction)
             {
                 if (other != thisUnit && (other.UnitStatus != UnitStatus.WorkInField && other.UnitStatus != UnitStatus.OnBoard))
                 {
@@ -742,6 +732,7 @@ public class GameManager : MonoBehaviour
         Debug.Log($"Position: {hex.Pos}");
 
         ship.SetupPosition(hex);
+        ship.UpdatePassengerPositions(hex);
         ship.gameObject.SetActive(true);
         ship.gameObject.transform.position = ship.CurPos;
 
@@ -806,30 +797,38 @@ public class GameManager : MonoBehaviour
 
     public void SetupDeadUnit(Unit deadUnit)
     {
-        Faction faction = deadUnit.Faction;
-        Hex hex = deadUnit.CurHex;
+        if (deadUnit == null)
+            return;
 
-        if (deadUnit.UnitType == UnitType.Naval)
+        if (deadUnit is NavalUnit ship)
         {
-            NavalUnit ship = (NavalUnit)deadUnit;
-
             foreach (LandUnit passenger in ship.Passengers)
             {
-                if (hex.UnitsInHex.Contains(passenger))
-                    hex.UnitsInHex.Remove(passenger);
-
-                faction.Units.Remove(passenger);
-                Destroy(passenger.gameObject);
+                if (passenger != null)
+                    RemoveDeadUnit(passenger);
             }
+            ship.Passengers.Clear();
         }
+        else if (deadUnit is LandUnit landUnit && landUnit.TransportShip != null)
+            landUnit.TransportShip.Passengers.Remove(landUnit);
 
-        if (hex.UnitsInHex.Contains(deadUnit))
-            hex.UnitsInHex.Remove(deadUnit);
+        RemoveDeadUnit(deadUnit);
+    }
 
-        faction.Units.Remove(deadUnit);
+    private void RemoveDeadUnit(Unit unit)
+    {
+        if (unit.CurHex != null)
+            unit.CurHex.UnitsInHex.RemoveAll(other => other == unit);
 
-        if (deadUnit.gameObject != null)
-            Destroy(deadUnit.gameObject);
+        unit.Faction.Units.Remove(unit);
+        if (curUnit == unit)
+            curUnit = null;
+        if (curTarget == unit)
+            curTarget = null;
+        if (curAiUnit == unit)
+            curAiUnit = null;
+
+        Destroy(unit.gameObject);
     }
 
     private void ShowMilitaryResultDialog(Unit winner, Unit loser)
@@ -857,6 +856,9 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(seconds);
         Debug.Log("Hide Combat Dialog");
         DialogManager.instance.ToggleCombatPanel(false);
+
+        if (loser == null)
+            yield break;
 
         //loser dies animation
         Debug.Log("Animation");
@@ -983,15 +985,14 @@ public class GameManager : MonoBehaviour
             hex.UnitsInHex.Remove(unit);
     }
 
-    public void CheckPassengerArriving(NavalUnit ship, Hex hex, Faction faction)
+    public void CheckPassengerArriving(NavalUnit ship)
     {
         foreach (LandUnit unit in ship.Passengers)
         {
             //ArriveAtPort
             unit.UnitStatus = UnitStatus.None;
             unit.ChangeStatusIcon();
-            gameObject.transform.parent = faction.UnitParent.transform;
-            unit.TransportShip = null;
+            unit.LeaveTransportShip();
         }
         ship.Passengers.Clear();
     }

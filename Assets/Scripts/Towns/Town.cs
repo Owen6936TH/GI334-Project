@@ -88,7 +88,7 @@ public class Town : MonoBehaviour, IPointerClickHandler
                 gameManager.SetupCurrentTown(this);
         }
 
-        if (eventData.button == PointerEventData.InputButton.Right)
+        if (eventData.button == PointerEventData.InputButton.Right && gameManager.CurUnit != null)
         {
             //Debug.Log($"To Move Hex:{curHex.X}, {curHex.Y}");
             if (gameManager.CheckIfHexIsAdjacent(gameManager.CurUnit.CurHex, curHex))

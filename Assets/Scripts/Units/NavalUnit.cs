@@ -73,17 +73,7 @@ public class NavalUnit : Unit
     public override void StayOnHex(Hex hex)
     {
         base.StayOnHex(hex);
-
-        foreach (LandUnit passenger in passengers)
-        {
-            //Remove passenger from old ocean hex
-            passenger.CurHex.UnitsInHex.Remove(passenger);
-            //Add passenger to new ocean hex
-            hex.UnitsInHex.Add(passenger);
-
-            passenger.CurHex = hex;
-            passenger.CurPos = hex.Pos;
-        }
+        UpdatePassengerPositions(hex);
 
         gameMgr.CheckUnmetFaction(this);
 
@@ -94,6 +84,18 @@ public class NavalUnit : Unit
 
         if (destinationHex != null)
             CheckMoveToDestination();
+    }
+
+    public void UpdatePassengerPositions(Hex hex)
+    {
+        foreach (LandUnit passenger in passengers)
+        {
+            if (passenger.CurHex != null)
+                passenger.CurHex.UnitsInHex.RemoveAll(unit => unit == passenger);
+
+            passenger.SetupPosition(hex);
+            hex.UnitsInHex.Add(passenger);
+        }
     }
 
     public int AddCargo(int id, Cargo newCargo)
