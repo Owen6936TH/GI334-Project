@@ -9,7 +9,10 @@ public class SelectNation : MonoBehaviour
 
     [SerializeField]
     private Image leaderImage;
-
+    
+    [SerializeField]
+    private string previousScene = "MainMenu";
+    
     [SerializeField]
     private string nextScene = "Map01";
 
@@ -32,6 +35,11 @@ public class SelectNation : MonoBehaviour
     void Update()
     {
         
+    }
+
+    public void BackToTitle()
+    {
+        SceneManager.LoadScene(previousScene);
     }
 
     public void SelectEuropeNation(int i)
