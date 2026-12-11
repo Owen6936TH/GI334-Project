@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: 02_Prairie
   m_EditorClassIdentifier: Assembly-CSharp::HexData
   hexName: Prairie
+  terrainDescription: Tall grasses cover temperate interiors. The open soil favors cotton.
+  forestName: Broadleaf Forest
+  forestDescription: Deciduous trees cover the prairie. Workers can harvest timber and fur.
   type: 2
   terrainSprites:
   - {fileID: 21300000, guid: ef2055d4696c0174a92142e90ead730a, type: 3}

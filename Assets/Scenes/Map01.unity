@@ -3110,7 +3110,7 @@ MonoBehaviour:
   m_Elasticity: 0.1
   m_Inertia: 1
   m_DecelerationRate: 0.135
-  m_ScrollSensitivity: 1
+  m_ScrollSensitivity: 90
   m_Viewport: {fileID: 1326143618}
   m_HorizontalScrollbar: {fileID: 0}
   m_VerticalScrollbar: {fileID: 47556336}
@@ -8845,7 +8845,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Train a worker
+  m_text: Train a unit
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -26910,9 +26910,11 @@ MonoBehaviour:
   inEurope: 0
   shipDragPrefab: {fileID: 2055431650730205842, guid: bbc9faab081c2984c8b4432279dd8514, type: 3}
   purchaseShipPanel: {fileID: 309133683}
+  shipCatalogRow: {fileID: 468092390}
   curLandUnit: {fileID: 0}
   orderPanel: {fileID: 1621632284}
   trainUnitPanel: {fileID: 462278249}
+  trainCatalogRow: {fileID: 671960747}
   europePortUnitParent: {fileID: 1601313996}
   waitingLandUnitsInEuropeIcons: []
   curUnitIcon: {fileID: 0}
@@ -31271,7 +31273,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Train a worker
+  m_text: Train a unit
     for the right fee. Which skill shall we request?
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -34123,6 +34125,21 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 76b6e9dc13fafb046a084222f17d16ac, type: 2}
   - {fileID: 11400000, guid: e341c7e4396508e4186a4a0ca908bdd3, type: 2}
   - {fileID: 11400000, guid: 859cb1972fb8c5d43ab0d7ef7dbfd52c, type: 2}
+  - {fileID: 11400000, guid: cde36dbeeb684a15822a53f419ffa231, type: 2}
+  - {fileID: 11400000, guid: aa89e0956b1c40d2beb8d52c07f24e8f, type: 2}
+  - {fileID: 11400000, guid: e24d85212d5e425aabad18c97ddee6e9, type: 2}
+  - {fileID: 11400000, guid: 5cd1879df51a489b9249fe7e889b79e4, type: 2}
+  - {fileID: 11400000, guid: fe3cef545e644ada98b66841dcd934f2, type: 2}
+  - {fileID: 11400000, guid: 71ab0d7a2ed0454a8447b5d121d2b855, type: 2}
+  - {fileID: 11400000, guid: 521fdf2321cd46f0b2d6cddcecb10532, type: 2}
+  - {fileID: 11400000, guid: b6f58d028f644657b2c6b00f63179fb2, type: 2}
+  - {fileID: 11400000, guid: 61eea2d51a8649f784453e49c9b38169, type: 2}
+  - {fileID: 11400000, guid: 3d888cd0f1fc4e08827a0d8a90751c46, type: 2}
+  - {fileID: 11400000, guid: 783c73fae1ba4d6e8fc12422f0596c74, type: 2}
+  - {fileID: 11400000, guid: 90c021ab848c4fc29261d2e5ae4c9805, type: 2}
+  - {fileID: 11400000, guid: 5bbc5edfd77a4aff93ab9241abf83b6f, type: 2}
+  - {fileID: 11400000, guid: 0b7e8abf7b734c2c92d3c3fa90e72bfe, type: 2}
+  - {fileID: 11400000, guid: fe6d00934a314020a272b70c99ee84ba, type: 2}
   navalUnitData:
   - {fileID: 11400000, guid: c2b629827c9821d4185b71e921d8e2b9, type: 2}
   - {fileID: 11400000, guid: 7a2216c04fddf454f9d2e84a0c848308, type: 2}
@@ -37903,8 +37920,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -5}
-  m_SizeDelta: {x: 1150, y: 450}
+  m_AnchoredPosition: {x: 0, y: -27}
+  m_SizeDelta: {x: 1150, y: 540}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2040210247
 MonoBehaviour:
@@ -42463,7 +42480,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Drag a worker onto an empty hex, then choose what to produce.
+  m_text: Hover to inspect terrain. Drag a worker onto an empty hex to produce.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

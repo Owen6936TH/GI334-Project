@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: 08_Arctic
   m_EditorClassIdentifier: Assembly-CSharp::HexData
   hexName: Arctic
+  terrainDescription: Polar ice covers the ground. The tile yields no resources.
+  forestName:
+  forestDescription:
   type: 8
   terrainSprites:
   - {fileID: 21300000, guid: e311b28b2dd8bd6489795a0b26d8e899, type: 3}

@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: 00_Ocean
   m_EditorClassIdentifier: Assembly-CSharp::HexData
   hexName: Ocean
+  terrainDescription: Open water lies between the coasts. Fishing supplies food.
+  forestName:
+  forestDescription:
   type: 0
   terrainSprites:
   - {fileID: 21300000, guid: 574425846cafb814fb5c90091cb4ebe9, type: 3}

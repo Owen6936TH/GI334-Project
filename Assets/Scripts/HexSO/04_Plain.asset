@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: 04_Plain
   m_EditorClassIdentifier: Assembly-CSharp::HexData
   hexName: Plain
+  terrainDescription: Level tropical land supports abundant food. The warm soil suits sugar cane.
+  forestName: Mixed Forest
+  forestDescription: Needleleaf and broadleaf trees share the plains. Workers can harvest timber and fur.
   type: 4
   terrainSprites:
   - {fileID: 21300000, guid: ded4b67660ed6614c92e15412f36d575, type: 3}
@@ -24,5 +27,5 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 6753a040066c6f74092185e53c71da42, type: 3}
   - {fileID: 21300000, guid: cab25e357eef3d449a02e4fe98b3022d, type: 3}
   - {fileID: 21300000, guid: e17b8a148a198744b9dbff3e8e0472a5, type: 3}
-  resourceYield: 0500000003000000030000000300000004000000040000000000000000000000
+  resourceYield: 0500000003000000000000000000000004000000040000000000000000000000
   moveCost: 1

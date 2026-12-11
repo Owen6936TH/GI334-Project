@@ -4,6 +4,11 @@ using UnityEngine;
 public class HexData : ScriptableObject
 {
     public string hexName;
+    [TextArea(2, 3)]
+    public string terrainDescription;
+    public string forestName;
+    [TextArea(2, 3)]
+    public string forestDescription;
     public HexType type;
     public Sprite[] terrainSprites;
     public Sprite[] forestSprites;

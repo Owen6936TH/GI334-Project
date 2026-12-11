@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: 10_Mountain
   m_EditorClassIdentifier: Assembly-CSharp::HexData
   hexName: Mountains
+  terrainDescription: High mountain ranges are difficult to cross. Miners can extract ore and silver.
+  forestName:
+  forestDescription:
   type: 10
   terrainSprites:
   - {fileID: 21300000, guid: 9a08f1af3869dbf429e9298683d3761d, type: 3}

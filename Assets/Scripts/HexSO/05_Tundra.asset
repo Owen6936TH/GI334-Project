@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: 05_Tundra
   m_EditorClassIdentifier: Assembly-CSharp::HexData
   hexName: Tundra
+  terrainDescription: Cold ground thaws only briefly. Little food can grow this far north.
+  forestName: Boreal Forest (Taiga)
+  forestDescription: Cold-climate conifers grow near the tundra. They provide timber and fur.
   type: 5
   terrainSprites:
   - {fileID: 21300000, guid: d4a8745e91da9d54dbf75ef24c7ee1eb, type: 3}

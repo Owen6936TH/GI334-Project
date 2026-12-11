@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: 03_Savanna
   m_EditorClassIdentifier: Assembly-CSharp::HexData
   hexName: Savanna
+  terrainDescription: Warm grassland has distinct wet and dry seasons. It favors sugar cane.
+  forestName: Savanna Woodland
+  forestDescription: Scattered trees cross the warm savanna. They provide timber and fur.
   type: 3
   terrainSprites:
   - {fileID: 21300000, guid: d49eabd475261fc4189041e81c50b8b9, type: 3}

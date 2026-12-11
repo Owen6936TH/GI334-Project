@@ -129,6 +129,8 @@ public class UIManager : MonoBehaviour
     [SerializeField]
     private GameObject purchaseShipPanel;
     public GameObject PurchaseShipPanel { get { return purchaseShipPanel; } }
+    [SerializeField]
+    private Button shipCatalogRow;
 
     [SerializeField]
     private LandUnit curLandUnit;
@@ -141,6 +143,11 @@ public class UIManager : MonoBehaviour
     [SerializeField]
     private GameObject trainUnitPanel;
     public GameObject TrainUnitPanel { get { return trainUnitPanel; } }
+    [SerializeField]
+    private Button trainCatalogRow;
+
+    private bool shipCatalogReady;
+    private bool trainCatalogReady;
 
     [SerializeField]
     private GameObject europePortUnitParent;
@@ -787,6 +794,19 @@ public class UIManager : MonoBehaviour
 
     public void TogglePurchasePanel(bool flag)
     {
+        if (flag && !shipCatalogReady)
+        {
+            NavalUnitData[] ships = GameManager.instance.NavalUnitData;
+            for (int i = 0; i < ships.Length; i++)
+            {
+                int index = i;
+                NavalUnitData ship = ships[i];
+                BindCatalogRow(shipCatalogRow, i, ship.unitName, ship.shipIcon, ship.price,
+                    () => AddNewShipInEurope(index));
+            }
+            HideUnusedCatalogRows(shipCatalogRow.transform.parent, ships.Length);
+            shipCatalogReady = true;
+        }
         purchaseShipPanel.SetActive(flag);
         UpdateEuropeBlock();
     }
@@ -915,8 +935,46 @@ public class UIManager : MonoBehaviour
 
     public void ToggleTrainPanel(bool flag)
     {
+        if (flag && !trainCatalogReady)
+        {
+            LandUnitData[] units = GameManager.instance.LandUnitData;
+            int rowIndex = 0;
+            for (int i = 0; i < units.Length; i++)
+            {
+                LandUnitData unit = units[i];
+                if (unit.price <= 0)
+                    continue;
+
+                int index = i;
+                BindCatalogRow(trainCatalogRow, rowIndex++, unit.unitName, unit.unitIcon, unit.price,
+                    () => CreateUnitDragInEuropePort(index));
+            }
+            HideUnusedCatalogRows(trainCatalogRow.transform.parent, rowIndex);
+            trainCatalogReady = true;
+        }
         trainUnitPanel.SetActive(flag);
         UpdateEuropeBlock();
+    }
+
+    private void BindCatalogRow(Button template, int rowIndex, string name, Sprite icon, int price,
+        UnityEngine.Events.UnityAction select)
+    {
+        Transform rows = template.transform.parent;
+        Button row = rowIndex < rows.childCount
+            ? rows.GetChild(rowIndex).GetComponent<Button>()
+            : Instantiate(template, rows);
+        row.name = name;
+        row.transform.Find("UnitImage").GetComponent<Image>().sprite = icon;
+        row.transform.Find("ProfessionText (TMP)").GetComponent<TMP_Text>().text = name;
+        row.transform.Find("PriceText (TMP)").GetComponent<TMP_Text>().text = $"{price:N0} gold";
+        row.onClick = new Button.ButtonClickedEvent();
+        row.onClick.AddListener(select);
+    }
+
+    private static void HideUnusedCatalogRows(Transform rows, int usedCount)
+    {
+        for (int i = usedCount; i < rows.childCount; i++)
+            rows.GetChild(i).gameObject.SetActive(false);
     }
 
     private void UpdateEuropeBlock()

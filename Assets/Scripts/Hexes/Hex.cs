@@ -80,6 +80,9 @@ public class Hex : MonoBehaviour, IPointerClickHandler
     [SerializeField]
     private string hexName;
     public string HexName { get { return hexName; } set { hexName = value; } }
+    public string TerrainName => hasForest && !string.IsNullOrEmpty(data?.forestName)
+        ? data.forestName : hexName.Trim();
+    public string TerrainDescription => hasForest ? data?.forestDescription : data?.terrainDescription;
 
     [SerializeField]
     private int[] resourceYield;
@@ -122,6 +125,7 @@ public class Hex : MonoBehaviour, IPointerClickHandler
     public int YieldID { get { return yieldId; } set { yieldId = value; } }
 
     private GameManager gameMgr;
+    private HexData data;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -157,12 +161,13 @@ public class Hex : MonoBehaviour, IPointerClickHandler
 
         hexText.text = $"{x},{y}";
 
-        hexName = gameMgr.HexData[i].hexName;
-        hexType = gameMgr.HexData[i].type;
-        terrainSprites = gameMgr.HexData[i].terrainSprites;
-        forestSprites = gameMgr.HexData[i].forestSprites;
-        resourceYield = gameMgr.HexData[i].resourceYield;
-        moveCost = gameMgr.HexData[i].moveCost;
+        data = gameMgr.HexData[i];
+        hexName = data.hexName;
+        hexType = data.type;
+        terrainSprites = data.terrainSprites;
+        forestSprites = data.forestSprites;
+        resourceYield = data.resourceYield;
+        moveCost = data.moveCost;
 
         SetSortingOrder();
 

@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: 07_Swamp
   m_EditorClassIdentifier: Assembly-CSharp::HexData
   hexName: Swamp
+  terrainDescription: Waterlogged lowlands are slow to cross. They offer modest food and ore.
+  forestName: Tropical Rainforest
+  forestDescription: Dense canopy covers hot, wet ground. Workers can harvest timber and fur.
   type: 7
   terrainSprites:
   - {fileID: 21300000, guid: 1daea85418ac6424aa4690b0b2120af4, type: 3}

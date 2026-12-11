@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using System.Collections.Generic;
 
-public class TerrainSlot : MonoBehaviour, IDropHandler
+public class TerrainSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler
 {
     [SerializeField]
     private Hex hex;
@@ -66,6 +66,12 @@ public class TerrainSlot : MonoBehaviour, IDropHandler
     void Update()
     {
         
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        if (hex != null && eventData.pointerDrag == null)
+            uiMgr.ShowManagementFeedback($"{hex.TerrainName}  •  {hex.TerrainDescription}");
     }
 
     public void OnDrop(PointerEventData eventData)

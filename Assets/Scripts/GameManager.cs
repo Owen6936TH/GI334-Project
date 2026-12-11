@@ -346,22 +346,11 @@ public class GameManager : MonoBehaviour
 
     public void ClearDarkFogAroundUnit(Unit unit)
     {
-        if (unit == null)
+        if (unit == null || unit.CurHex == null)
             return;
 
-        if (unit.CurHex == null)
-            return;
-
-        unit.CurHex.DiscoverHex();
-
-        List<Hex> adjHexes = HexCalculator.GetHexAround(allHexes, unit.CurHex);
-
-        //Debug.Log(adjHexes.Count);
-
-        foreach (Hex hex in adjHexes)
-        {
+        foreach (Hex hex in GetUnitSight(unit))
             hex.DiscoverHex();
-        }
     }
 
     public void SelectPlayerUnit(Unit unit)
@@ -486,15 +475,42 @@ public class GameManager : MonoBehaviour
 
     public void LeaveSeenFogAroundUnit(Unit unit)
     {
-        unit.CurHex.SeenHex();
-
-        List<Hex> adjHexes = HexCalculator.GetHexAround(allHexes, unit.CurHex);
-
-        //Debug.Log(adjHexes.Count);
-
-        foreach (Hex hex in adjHexes)
-        {
+        foreach (Hex hex in GetUnitSight(unit))
             hex.SeenHex();
+    }
+
+    private IEnumerable<Hex> GetUnitSight(Unit unit)
+    {
+        Hex center = unit.CurHex;
+        yield return center;
+        int range = unit.UnitStatus == UnitStatus.OnBoard ? 1 : unit.VisualRange;
+        List<Hex> ring = HexCalculator.GetHexAround(allHexes, center);
+        if (range <= 1)
+        {
+            foreach (Hex hex in ring)
+                yield return hex;
+            yield break;
+        }
+
+        var visited = new HashSet<Hex>(ring) { center };
+        for (int distance = 1; distance <= range && ring.Count > 0; distance++)
+        {
+            foreach (Hex hex in ring)
+                yield return hex;
+
+            if (distance == range)
+                yield break;
+
+            var nextRing = new List<Hex>();
+            foreach (Hex hex in ring)
+            {
+                foreach (Hex neighbor in HexCalculator.GetHexAround(allHexes, hex))
+                {
+                    if (visited.Add(neighbor))
+                        nextRing.Add(neighbor);
+                }
+            }
+            ring = nextRing;
         }
     }
 

@@ -275,7 +275,7 @@ public class PlayerHUD : MonoBehaviour
             UnitStatus.Clearing => "Clearing forest",
             UnitStatus.Building => "Founding a colony",
             UnitStatus.Fortified => "Fortified",
-            _ => unit.CurHex.HasForest ? $"{unit.CurHex.HexName} forest" : unit.CurHex.HexName.Trim()
+            _ => unit.CurHex.TerrainName
         };
         string moves = $"<color=#EFCC92>{unit.MovePoint} / {unit.MovePointMax}</color> moves";
         if (unit is NavalUnit ship)

@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: 01_Grassland
   m_EditorClassIdentifier: Assembly-CSharp::HexData
   hexName: Grassland
+  terrainDescription: Temperate grassland has fertile soil. Tobacco grows well here.
+  forestName: Conifer Forest
+  forestDescription: Evergreens cover cool grasslands. The forest is rich in fur and timber.
   type: 1
   terrainSprites:
   - {fileID: 21300000, guid: 82da5ddd2fd0a144a9ef7c39b22ab023, type: 3}
