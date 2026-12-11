@@ -44,6 +44,8 @@ Paths below are relative to `Assets/Scripts/` unless specified.
 
 Button prompt sprite assets for keyboard, PlayStation, and Xbox are in `Assets/Resources/Icon/`. TextMesh Pro supports these icons inline through `<sprite>` tags. The project's TextMesh Pro settings use `KeyboardPromptTmpIcon.asset` as the default sprite asset.
 
+The project includes the Feel package by More Mountains in `Assets/Feel/`. Use as tool for making game feel more easily.
+
 
 
 ## Work remaining before a public demo
