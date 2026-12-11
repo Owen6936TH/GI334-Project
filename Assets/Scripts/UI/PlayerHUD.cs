@@ -5,6 +5,8 @@ using UnityEngine.UI;
 
 public class PlayerHUD : MonoBehaviour
 {
+    // Keep map prompts above unit sprites and faction flags (orders 2–6).
+    private const int MapMarkerSortingOrder = 7;
     private const string Tab = "<sprite name=\"KeyboardPromptTmpIcon_70\">";
     private const string Enter = "<sprite name=\"KeyboardPromptTmpIcon_68\">";
     private const string LeftClick = "<sprite name=\"Keyboard_Left Button\">";
@@ -74,7 +76,7 @@ public class PlayerHUD : MonoBehaviour
             marker.transform.SetParent(GameManager.instance.transform, false);
             SpriteRenderer icon = marker.GetComponent<SpriteRenderer>();
             icon.sharedMaterial = markerMaterial;
-            icon.sortingOrder = 1;
+            icon.sortingOrder = MapMarkerSortingOrder;
 
             var costLayer = new GameObject("Movement cost", typeof(RectTransform), typeof(Canvas));
             var costRect = (RectTransform)costLayer.transform;
@@ -426,7 +428,7 @@ public class PlayerHUD : MonoBehaviour
 
         RectTransform toggle = CreateRect("Controls button", layout, Vector2.one, new Vector2(-106, -48), Vector2.zero);
         CreateButton(toggle, "Controls", 0, 0, 164, 46, secondaryButtonSprite,
-            "<sprite name=\"KeyboardPromptTmpIcon_17\">  Controls", () => helpPanel.SetActive(!helpPanel.activeSelf), out _);
+            "Controls", () => helpPanel.SetActive(!helpPanel.activeSelf), out _);
     }
 
     private void CreateControlRow(RectTransform parent, int y, string prompts, string action)

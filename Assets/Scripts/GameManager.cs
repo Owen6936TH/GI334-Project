@@ -870,9 +870,10 @@ public class GameManager : MonoBehaviour
         Debug.Log($"Position: {hex.Pos}");
 
         ship.SetupPosition(hex);
+        ship.transform.position = ship.CurPos;
+        ship.UnitStatus = UnitStatus.None;
         ship.UpdatePassengerPositions(hex);
         ship.gameObject.SetActive(true);
-        ship.gameObject.transform.position = ship.CurPos;
 
         ClearDarkFogAroundUnit(ship);
         SelectPlayerUnit(ship);
@@ -1087,18 +1088,15 @@ public class GameManager : MonoBehaviour
             return true;
     }
 
-    //Land Unit bought from Europe in Map01 as hidden land unit at x, y (0, 0)
-    public LandUnit GenerateHiddenLandUnit(int id)
+    public LandUnit GenerateLandUnitInEurope(int id)
     {
-        Hex hex = allHexes[0, 0];
-
-        GameObject obj = Instantiate(landUnitPrefab, hex.Pos, Quaternion.identity, playerFaction.UnitParent);
+        GameObject obj = Instantiate(landUnitPrefab, playerFaction.UnitParent);
+        obj.SetActive(false);
         LandUnit unit = obj.GetComponent<LandUnit>();
 
         unit.UnitInit(this, UIManager.instance, playerFaction, landUnitData[id]);
-        unit.SetupPosition(hex);
+        unit.CurHex = null;
         playerFaction.Units.Add(unit);
-        unit.UnitStatus = UnitStatus.Hidden;
 
         return unit;
     }

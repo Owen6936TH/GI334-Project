@@ -834,11 +834,8 @@ public class UIManager : MonoBehaviour
         if (!GameManager.instance.CheckLandUnitPriceAndMoney(i))
             return;
 
-        LandUnit landUnit = GameManager.instance.GenerateHiddenLandUnit(i);
+        LandUnit landUnit = GameManager.instance.GenerateLandUnitInEurope(i);
         EuropeManager.instance.LandUnitsInEurope.Add(landUnit);
-
-        //Hide unit's game object in map01
-        landUnit.gameObject.SetActive(false);
 
         GameObject unitObj = Instantiate(unitDragPrefab, europePortUnitParent.transform);
         waitingLandUnitsInEuropeIcons.Add(unitObj);
@@ -873,11 +870,8 @@ public class UIManager : MonoBehaviour
 
     public void CreateRandomImmigrantsUnitDragInEuropePort(int i) //Create random immigrants to new world
     {
-        LandUnit landUnit = GameManager.instance.GenerateHiddenLandUnit(i);
+        LandUnit landUnit = GameManager.instance.GenerateLandUnitInEurope(i);
         EuropeManager.instance.LandUnitsInEurope.Add(landUnit);
-
-        //Hide unit's game object in map01
-        landUnit.gameObject.SetActive(false);
 
         GameObject unitObj = Instantiate(unitDragPrefab, europePortUnitParent.transform);
         waitingLandUnitsInEuropeIcons.Add(unitObj);

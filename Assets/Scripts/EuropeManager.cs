@@ -189,6 +189,7 @@ public class EuropeManager : MonoBehaviour
                 if ((ship.Passengers.Count + ship.CargoList.Count) < ship.CargoHoldNum)
                 {
                     landUnit.BoardingShip(ship);
+                    landUnit.transform.localPosition = Vector3.zero;
                     landUnit.gameObject.SetActive(false);
                     unitsToRemove.Add(landUnit);
                 }
