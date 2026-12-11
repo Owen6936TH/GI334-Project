@@ -63,6 +63,9 @@ public class Unit : MonoBehaviour, IPointerClickHandler
     protected Hex curHex;
     public Hex CurHex { get { return curHex; } set { curHex = value; } }
 
+    public bool CanEnterTown => !isMoving && curHex != null && curHex.Town != null
+        && curHex.Town.Faction == faction;
+
     [SerializeField]
     protected Hex targetHex;
     public Hex TargetHex { get { return targetHex; } set { targetHex = value; } }
@@ -126,14 +129,8 @@ public class Unit : MonoBehaviour, IPointerClickHandler
             MoveToHex();
         }
 
-        if (Keyboard.current.enterKey.wasPressedThisFrame)
-        {
-            if (this == gameMgr.CurUnit && curHex.HasTown)
-            {
-                if (curHex.Town != null)
-                    gameMgr.SetupCurrentTown(curHex.Town);
-            }
-        }
+        if (Keyboard.current.enterKey.wasPressedThisFrame && this == gameMgr.CurUnit && CanEnterTown)
+            gameMgr.SetupCurrentTown(curHex.Town);
     }
 
     public void OnPointerClick(PointerEventData eventData)

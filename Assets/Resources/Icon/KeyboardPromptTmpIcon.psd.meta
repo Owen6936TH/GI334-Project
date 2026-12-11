@@ -1,0 +1,3406 @@
+fileFormatVersion: 2
+guid: e11e09aa19f53904ebe4b067699977c6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6303624743597806978
+    second: KeyboardPromptTmpIcon_0
+  - first:
+      213: 8007791801620679786
+    second: KeyboardPromptTmpIcon_1
+  - first:
+      213: 252888011828739530
+    second: KeyboardPromptTmpIcon_2
+  - first:
+      213: -9155379989304937184
+    second: KeyboardPromptTmpIcon_3
+  - first:
+      213: -5468176756869638134
+    second: KeyboardPromptTmpIcon_4
+  - first:
+      213: 4846811298597073868
+    second: KeyboardPromptTmpIcon_5
+  - first:
+      213: -8883031658369056923
+    second: KeyboardPromptTmpIcon_6
+  - first:
+      213: -1390709573552571276
+    second: KeyboardPromptTmpIcon_7
+  - first:
+      213: 233503608816710127
+    second: KeyboardPromptTmpIcon_8
+  - first:
+      213: -5294814717668810948
+    second: KeyboardPromptTmpIcon_9
+  - first:
+      213: -2755561805253294272
+    second: KeyboardPromptTmpIcon_10
+  - first:
+      213: -8474246669336265199
+    second: KeyboardPromptTmpIcon_11
+  - first:
+      213: 7694521622823195030
+    second: KeyboardPromptTmpIcon_12
+  - first:
+      213: 4604871079823618042
+    second: KeyboardPromptTmpIcon_13
+  - first:
+      213: 1895965768386891442
+    second: KeyboardPromptTmpIcon_14
+  - first:
+      213: -867082359233451772
+    second: KeyboardPromptTmpIcon_15
+  - first:
+      213: 1186015464063582696
+    second: KeyboardPromptTmpIcon_16
+  - first:
+      213: -1517168717136884471
+    second: KeyboardPromptTmpIcon_17
+  - first:
+      213: 4112153356316967994
+    second: KeyboardPromptTmpIcon_18
+  - first:
+      213: 6587606868859631165
+    second: KeyboardPromptTmpIcon_19
+  - first:
+      213: -5531114658342665597
+    second: KeyboardPromptTmpIcon_20
+  - first:
+      213: 5919256821443324274
+    second: KeyboardPromptTmpIcon_21
+  - first:
+      213: -6196806554561749692
+    second: KeyboardPromptTmpIcon_22
+  - first:
+      213: -1915990562038066986
+    second: KeyboardPromptTmpIcon_23
+  - first:
+      213: -2580299717534343502
+    second: KeyboardPromptTmpIcon_24
+  - first:
+      213: -9159015574150677159
+    second: KeyboardPromptTmpIcon_25
+  - first:
+      213: -4936353780264348245
+    second: KeyboardPromptTmpIcon_26
+  - first:
+      213: -7102179198464103370
+    second: KeyboardPromptTmpIcon_27
+  - first:
+      213: 5448597506577626511
+    second: KeyboardPromptTmpIcon_28
+  - first:
+      213: 8401111087853248021
+    second: KeyboardPromptTmpIcon_29
+  - first:
+      213: -5327878205128302813
+    second: KeyboardPromptTmpIcon_30
+  - first:
+      213: -8168541583755856105
+    second: KeyboardPromptTmpIcon_31
+  - first:
+      213: 1657209409482694773
+    second: KeyboardPromptTmpIcon_32
+  - first:
+      213: -4864881866743380208
+    second: KeyboardPromptTmpIcon_33
+  - first:
+      213: -3849920605712345826
+    second: KeyboardPromptTmpIcon_34
+  - first:
+      213: -6379662154373930232
+    second: KeyboardPromptTmpIcon_35
+  - first:
+      213: 8142743479246100677
+    second: KeyboardPromptTmpIcon_36
+  - first:
+      213: 6731165029792941968
+    second: KeyboardPromptTmpIcon_37
+  - first:
+      213: -4276587340427701262
+    second: KeyboardPromptTmpIcon_38
+  - first:
+      213: -3301457556976659445
+    second: KeyboardPromptTmpIcon_39
+  - first:
+      213: 8129814927988234569
+    second: KeyboardPromptTmpIcon_40
+  - first:
+      213: 7093533215003972022
+    second: KeyboardPromptTmpIcon_41
+  - first:
+      213: -1071772513270180259
+    second: KeyboardPromptTmpIcon_42
+  - first:
+      213: -1683879964201228128
+    second: KeyboardPromptTmpIcon_43
+  - first:
+      213: 5386444491959277218
+    second: KeyboardPromptTmpIcon_44
+  - first:
+      213: 617704579440998748
+    second: KeyboardPromptTmpIcon_45
+  - first:
+      213: 4246763120895830814
+    second: KeyboardPromptTmpIcon_46
+  - first:
+      213: 2489534275973964142
+    second: KeyboardPromptTmpIcon_47
+  - first:
+      213: 3401016255316958580
+    second: KeyboardPromptTmpIcon_48
+  - first:
+      213: -3315070878981750414
+    second: KeyboardPromptTmpIcon_49
+  - first:
+      213: 8113746551977711550
+    second: KeyboardPromptTmpIcon_50
+  - first:
+      213: -4405531859309173872
+    second: KeyboardPromptTmpIcon_51
+  - first:
+      213: 3425926614712113010
+    second: KeyboardPromptTmpIcon_52
+  - first:
+      213: 851278655184778937
+    second: KeyboardPromptTmpIcon_53
+  - first:
+      213: 1582840928694295354
+    second: KeyboardPromptTmpIcon_54
+  - first:
+      213: 3323917225710749188
+    second: KeyboardPromptTmpIcon_55
+  - first:
+      213: 1790245403671438565
+    second: KeyboardPromptTmpIcon_56
+  - first:
+      213: -237227851986719532
+    second: KeyboardPromptTmpIcon_57
+  - first:
+      213: 7636346421796548270
+    second: KeyboardPromptTmpIcon_58
+  - first:
+      213: -9012868161934222623
+    second: KeyboardPromptTmpIcon_59
+  - first:
+      213: 8823916317066370992
+    second: KeyboardPromptTmpIcon_60
+  - first:
+      213: -520072638328938386
+    second: KeyboardPromptTmpIcon_61
+  - first:
+      213: -1601340188477700578
+    second: KeyboardPromptTmpIcon_62
+  - first:
+      213: -4271458527824002477
+    second: KeyboardPromptTmpIcon_63
+  - first:
+      213: 4215155073679910965
+    second: KeyboardPromptTmpIcon_64
+  - first:
+      213: -3294173576779548587
+    second: KeyboardPromptTmpIcon_65
+  - first:
+      213: 1468523571685263540
+    second: KeyboardPromptTmpIcon_66
+  - first:
+      213: 6290283365671936218
+    second: KeyboardPromptTmpIcon_67
+  - first:
+      213: 6082133104584964001
+    second: KeyboardPromptTmpIcon_68
+  - first:
+      213: 5502086465470565060
+    second: KeyboardPromptTmpIcon_69
+  - first:
+      213: -6437963172165973801
+    second: KeyboardPromptTmpIcon_70
+  - first:
+      213: 659167016449886324
+    second: KeyboardPromptTmpIcon_71
+  - first:
+      213: -661092366643508248
+    second: KeyboardPromptTmpIcon_72
+  - first:
+      213: -986947010011041469
+    second: KeyboardPromptTmpIcon_73
+  - first:
+      213: -8178719362213299195
+    second: KeyboardPromptTmpIcon_74
+  - first:
+      213: 4840928485700940680
+    second: KeyboardPromptTmpIcon_75
+  - first:
+      213: 5039193458871635634
+    second: KeyboardPromptTmpIcon_76
+  - first:
+      213: -8734583765139269730
+    second: KeyboardPromptTmpIcon_77
+  - first:
+      213: -7053567399823125155
+    second: KeyboardPromptTmpIcon_78
+  - first:
+      213: -2967774221722236906
+    second: KeyboardPromptTmpIcon_79
+  - first:
+      213: 2795917269428639066
+    second: KeyboardPromptTmpIcon_80
+  - first:
+      213: -4649468297408878190
+    second: KeyboardPromptTmpIcon_81
+  - first:
+      213: 8597154393257648680
+    second: KeyboardPromptTmpIcon_82
+  - first:
+      213: 6399301652400554448
+    second: KeyboardPromptTmpIcon_83
+  - first:
+      213: 4485057281650550451
+    second: KeyboardPromptTmpIcon_84
+  - first:
+      213: -2681393194106548012
+    second: KeyboardPromptTmpIcon_85
+  - first:
+      213: -148499305668749537
+    second: KeyboardPromptTmpIcon_86
+  - first:
+      213: 5362609660162953745
+    second: KeyboardPromptTmpIcon_87
+  - first:
+      213: 5256840289591649689
+    second: KeyboardPromptTmpIcon_88
+  - first:
+      213: 7638177485699777864
+    second: KeyboardPromptTmpIcon_89
+  - first:
+      213: -415242228767868382
+    second: KeyboardPromptTmpIcon_90
+  - first:
+      213: -5110521541701251893
+    second: KeyboardPromptTmpIcon_91
+  - first:
+      213: -5605213095855470459
+    second: KeyboardPromptTmpIcon_92
+  - first:
+      213: -5891698245619926863
+    second: KeyboardPromptTmpIcon_93
+  - first:
+      213: 6332271556958535987
+    second: KeyboardPromptTmpIcon_94
+  - first:
+      213: 372329859680957996
+    second: KeyboardPromptTmpIcon_95
+  - first:
+      213: -692441717250312002
+    second: KeyboardPromptTmpIcon_96
+  - first:
+      213: -6683692072917424371
+    second: KeyboardPromptTmpIcon_97
+  - first:
+      213: 5300489710501327681
+    second: KeyboardPromptTmpIcon_98
+  - first:
+      213: 3592423706299456993
+    second: KeyboardPromptTmpIcon_99
+  - first:
+      213: 1572856962207851033
+    second: KeyboardPromptTmpIcon_100
+  - first:
+      213: -481032982305622129
+    second: KeyboardPromptTmpIcon_101
+  - first:
+      213: 3827487714501918874
+    second: KeyboardPromptTmpIcon_102
+  - first:
+      213: 5974244752352159523
+    second: KeyboardPromptTmpIcon_103
+  - first:
+      213: 3574137473356205924
+    second: KeyboardPromptTmpIcon_104
+  - first:
+      213: -1851727324967978453
+    second: KeyboardPromptTmpIcon_105
+  - first:
+      213: -4080587299272693882
+    second: KeyboardPromptTmpIcon_106
+  - first:
+      213: 9111038375860676701
+    second: KeyboardPromptTmpIcon_107
+  - first:
+      213: -3565868854697095837
+    second: KeyboardPromptTmpIcon_108
+  - first:
+      213: -6471355380921958052
+    second: KeyboardPromptTmpIcon_109
+  - first:
+      213: 4946002603299882394
+    second: KeyboardPromptTmpIcon_110
+  - first:
+      213: -4250666311497350190
+    second: KeyboardPromptTmpIcon_111
+  - first:
+      213: -7283775219523848419
+    second: KeyboardPromptTmpIcon_112
+  - first:
+      213: -7003933546077280917
+    second: KeyboardPromptTmpIcon_113
+  - first:
+      213: -785442067972779263
+    second: KeyboardPromptTmpIcon_114
+  - first:
+      213: -574587454925747080
+    second: KeyboardPromptTmpIcon_115
+  - first:
+      213: 9114252301703168882
+    second: KeyboardPromptTmpIcon_116
+  - first:
+      213: 7437808775759126964
+    second: KeyboardPromptTmpIcon_117
+  - first:
+      213: 7075364629733109556
+    second: KeyboardPromptTmpIcon_118
+  - first:
+      213: -5859220691984691269
+    second: KeyboardPromptTmpIcon_119
+  - first:
+      213: -5074768179208615275
+    second: KeyboardPromptTmpIcon_120
+  - first:
+      213: -2644030875223761889
+    second: KeyboardPromptTmpIcon_121
+  - first:
+      213: 5600232313442618284
+    second: KeyboardPromptTmpIcon_122
+  - first:
+      213: -5718201308273573198
+    second: KeyboardPromptTmpIcon_123
+  - first:
+      213: -8291190869416168045
+    second: KeyboardPromptTmpIcon_124
+  - first:
+      213: 6120989507265747895
+    second: KeyboardPromptTmpIcon_125
+  - first:
+      213: 3272024593185651653
+    second: KeyboardPromptTmpIcon_126
+  - first:
+      213: 3048924028911654835
+    second: KeyboardPromptTmpIcon_127
+  - first:
+      213: 7188322048303544671
+    second: KeyboardPromptTmpIcon_128
+  - first:
+      213: -6495544949178327879
+    second: KeyboardPromptTmpIcon_129
+  - first:
+      213: -7668329309834974197
+    second: KeyboardPromptTmpIcon_130
+  - first:
+      213: -2941831088480534219
+    second: KeyboardPromptTmpIcon_131
+  - first:
+      213: 7290953356690284152
+    second: KeyboardPromptTmpIcon_132
+  - first:
+      213: 7903390371662107848
+    second: KeyboardPromptTmpIcon_133
+  - first:
+      213: 3068747517290544435
+    second: KeyboardPromptTmpIcon_134
+  - first:
+      213: 712516202150514959
+    second: KeyboardPromptTmpIcon_135
+  - first:
+      213: 7600698524282166158
+    second: KeyboardPromptTmpIcon_136
+  - first:
+      213: -2146130950317153888
+    second: KeyboardPromptTmpIcon_137
+  - first:
+      213: -550302258749549437
+    second: KeyboardPromptTmpIcon_138
+  - first:
+      213: -4399496229253574834
+    second: KeyboardPromptTmpIcon_139
+  - first:
+      213: -3612108898303042842
+    second: KeyboardPromptTmpIcon_140
+  - first:
+      213: -5634762883508974832
+    second: KeyboardPromptTmpIcon_141
+  - first:
+      213: 8732866810972461070
+    second: KeyboardPromptTmpIcon_142
+  - first:
+      213: 1658863343379627335
+    second: KeyboardPromptTmpIcon_143
+  - first:
+      213: 4177515922750514755
+    second: KeyboardPromptTmpIcon_144
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7a6d7891b60588a0800000000000000
+      internalID: -6303624743597806978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6cc2ea6734612f60800000000000000
+      internalID: 8007791801620679786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acdb1019e40728300800000000000000
+      internalID: 252888011828739530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02572c1386e81f080800000000000000
+      internalID: -9155379989304937184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a08dcb516322d14b0800000000000000
+      internalID: -5468176756869638134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc37a325235534340800000000000000
+      internalID: 4846811298597073868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56ffc5265c129b480800000000000000
+      internalID: -8883031658369056923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47cf9aad20533bce0800000000000000
+      internalID: -1390709573552571276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_8
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe1ba498b429d3300800000000000000
+      internalID: 233503608816710127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_9
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3f17d1411a0586b0800000000000000
+      internalID: -5294814717668810948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0474e31432742c9d0800000000000000
+      internalID: -2755561805253294272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_11
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11ebc2f7d8d656a80800000000000000
+      internalID: -8474246669336265199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_12
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69150fc06ae68ca60800000000000000
+      internalID: 7694521622823195030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_13
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aff2b5579d9c7ef30800000000000000
+      internalID: 4604871079823618042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_14
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2be400332d2df4a10800000000000000
+      internalID: 1895965768386891442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_15
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 409e1e2303187f3f0800000000000000
+      internalID: -867082359233451772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_16
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e141a1e7c2957010800000000000000
+      internalID: 1186015464063582696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_17
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90d88be071fe1fae0800000000000000
+      internalID: -1517168717136884471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a340431c0bd411930800000000000000
+      internalID: 4112153356316967994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_19
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d363d4a6b81eb6b50800000000000000
+      internalID: 6587606868859631165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_20
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3828789f5888d33b0800000000000000
+      internalID: -5531114658342665597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_21
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 279ef60b7bc652250800000000000000
+      internalID: 5919256821443324274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_22
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44dd88d4545800aa0800000000000000
+      internalID: -6196806554561749692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_23
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d058b43cb80965e0800000000000000
+      internalID: -1915990562038066986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_24
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2be1352f31fe03cd0800000000000000
+      internalID: -2580299717534343502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_25
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95d7a72acd3a4e080800000000000000
+      internalID: -9159015574150677159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_26
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba5dfa9046c8e7bb0800000000000000
+      internalID: -4936353780264348245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_27
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63ce060e5adff6d90800000000000000
+      internalID: -7102179198464103370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8573a7709e4d9b40800000000000000
+      internalID: 5448597506577626511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_29
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51e961ef50eb69470800000000000000
+      internalID: 8401111087853248021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_30
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32f18c030039f06b0800000000000000
+      internalID: -5327878205128302813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_31
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 717b93755b283ae80800000000000000
+      internalID: -8168541583755856105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_32
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 570a6aa7d279ff610800000000000000
+      internalID: 1657209409482694773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_33
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 017858aa7b77c7cb0800000000000000
+      internalID: -4864881866743380208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_34
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e151f0b5b95529ac0800000000000000
+      internalID: -3849920605712345826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_35
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 803e98d4213e677a0800000000000000
+      internalID: -6379662154373930232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_36
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c897916d06d00170800000000000000
+      internalID: 8142743479246100677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_37
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 097075d6ee6e96d50800000000000000
+      internalID: 6731165029792941968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_38
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f3dfd2e87286a4c0800000000000000
+      internalID: -4276587340427701262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_39
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b04906308ddde22d0800000000000000
+      internalID: -3301457556976659445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94918687a97e2d070800000000000000
+      internalID: 8129814927988234569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b11fba30ea417260800000000000000
+      internalID: 7093533215003972022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d56d082e39c4021f0800000000000000
+      internalID: -1071772513270180259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a863691818a1a8e0800000000000000
+      internalID: -1683879964201228128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a697911abe70ca40800000000000000
+      internalID: 5386444491959277218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5976b1da07829800800000000000000
+      internalID: 617704579440998748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1ba932ee888fea30800000000000000
+      internalID: 4246763120895830814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e61669fdb3a9c8220800000000000000
+      internalID: 2489534275973964142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_48
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47d1f7dc346d23f20800000000000000
+      internalID: 3401016255316958580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_49
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2710d0d79908ef1d0800000000000000
+      internalID: -3315070878981750414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_50
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb79e242081d99070800000000000000
+      internalID: 8113746551977711550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_51
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 093e53f8d186cd2c0800000000000000
+      internalID: -4405531859309173872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_52
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 277d870da165b8f20800000000000000
+      internalID: 3425926614712113010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_53
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b639273d6950db00800000000000000
+      internalID: 851278655184778937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_54
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3bd5ca307167f510800000000000000
+      internalID: 1582840928694295354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_55
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4068a4d1b1de02e20800000000000000
+      internalID: 3323917225710749188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_56
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e4ac92a5ba38d810800000000000000
+      internalID: 1790245403671438565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_57
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dca087868235bcf0800000000000000
+      internalID: -237227851986719532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_58
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eae220d8c90c9f960800000000000000
+      internalID: 7636346421796548270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_59
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ea9b70b82cdbe280800000000000000
+      internalID: -9012868161934222623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bf9386a329d47a70800000000000000
+      internalID: 8823916317066370992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_61
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e60e00fd0b458c8f0800000000000000
+      internalID: -520072638328938386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_62
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e16ca353595e6c9e0800000000000000
+      internalID: -1601340188477700578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_63
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 352cc30a91bb8b4c0800000000000000
+      internalID: -4271458527824002477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_64
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53860e7e43d3f7a30800000000000000
+      internalID: 4215155073679910965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_65
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 558b39fc59eb842d0800000000000000
+      internalID: -3294173576779548587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_66
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b8869a686e316410800000000000000
+      internalID: 1468523571685263540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_67
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad0ac6bc4639b4750800000000000000
+      internalID: 6290283365671936218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_68
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a73e6785d3186450800000000000000
+      internalID: 6082133104584964001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_69
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ca8bd13d765b5c40800000000000000
+      internalID: 5502086465470565060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_70
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d8000eca92c7a6a0800000000000000
+      internalID: -6437963172165973801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_71
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4784627b8e4d52900800000000000000
+      internalID: 659167016449886324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_72
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ebcd72cef353d6f0800000000000000
+      internalID: -661092366643508248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_73
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34178286ce8ad42f0800000000000000
+      internalID: -986947010011041469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_74
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50cbaa1a21a5f7e80800000000000000
+      internalID: -8178719362213299195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_75
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88336453fce6e2340800000000000000
+      internalID: 4840928485700940680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_76
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2be048680cfcee540800000000000000
+      internalID: 5039193458871635634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_77
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e97daf9e75688c680800000000000000
+      internalID: -8734583765139269730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_78
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d55544e32d1bc1e90800000000000000
+      internalID: -7053567399823125155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_79
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6184facb11950d6d0800000000000000
+      internalID: -2967774221722236906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_80
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a559ca171f71dc620800000000000000
+      internalID: 2795917269428639066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_81
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67f66749a6dc11e40a31de259622b215
+      internalID: -1770927171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_82
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea9c73a1de34b1443bc28ff82fa62f96
+      internalID: 477158062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_83
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51cc0caf0e3233f46980ad80b30c2b95
+      internalID: -1093973228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_84
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ba427718e217dd43b9c2e16fc104f09
+      internalID: 634443304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_85
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 882229dbd5bc9204483dc47966a8d0f1
+      internalID: -1958397865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_86
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2dcf1f595ec56e647b46ca5eb1bd2f8b
+      internalID: 969502911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_87
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6eb4d949279b0914abc396a2497e659c
+      internalID: -1445548022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_88
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05414cddceb9d604296388821c5f6c96
+      internalID: 1048624391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_89
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dca7279daa7ac574e90667a417b1be0d
+      internalID: -429636140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_90
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4709fd6cf4a6f544a635b9114394901
+      internalID: -24582737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_91
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b91bb2c923e3ed846bae527d47c92607
+      internalID: 1134409287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_92
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b04ba7d1b7619764b98cb4ef87deb8a7
+      internalID: -295918709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_93
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36778fdc3b6bd40489cf64e25bcf33e5
+      internalID: -1293477959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_94
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d45e7219a5c32f449085c666043b40c
+      internalID: -708893450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_95
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdc4ca5a864453c458959c1a136c65c7
+      internalID: -1252500852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_96
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7beecaa4bdbdfd94fb1d94c0d479aa4d
+      internalID: 611568750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_97
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62af10357ec1ea74694b66b8af3ee6d2
+      internalID: 1850731901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_98
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d0e91552a1e61e4fa5e0c8b8bf03441
+      internalID: 1703625300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_99
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae09293731eeb1544a5f433f0e3f3723
+      internalID: -1962282715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_100
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6eb11a5adb1a00489c4c1e20e27f3b8
+      internalID: -872315234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_101
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e48e76e4dfeac2941ae468a55f976558
+      internalID: 125541155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_102
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2286af75bf10664f8dcfa23d22a6fde
+      internalID: -139738171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_103
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4092059b9d7172b42a344273a3ea7b50
+      internalID: -466369387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_104
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab0f351aec1ffe541b5713fc49e7aff0
+      internalID: 1290420493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_105
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45f32c4dc48e31744b9cb7f64f85ce00
+      internalID: -1585337896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_106
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e8391a74ffbbb74683042f955631ba9
+      internalID: -572113976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_107
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cb50f64ad56518438b72160f38c4224
+      internalID: -2008828471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_108
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30c242024f561784e862ed613dfcc38d
+      internalID: -1124582218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_109
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c33e22a9f09ae94385bd39169cdd8be
+      internalID: 158940723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_110
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2387024825f0b3141b4c80441dfd9d77
+      internalID: 1893698276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_111
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dee7056d7b5772c448a66d54af2a16ba
+      internalID: 2035384256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_112
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 924091fd24dae784691fb2685498149a
+      internalID: 965151516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_113
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0bea4ca282f87b4ab2c0e8ad04d888e
+      internalID: -341918714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_114
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58d1612c4c1d8f54f921d3d1005f2996
+      internalID: 1622002502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_115
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34406a17f56567b409cd514d74d44bc9
+      internalID: -1197800081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_116
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c7f1090f3543df43831581d60d40f42
+      internalID: -413500313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_117
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a98ac51fadfc3b468a7cbab7708beb5
+      internalID: 1551259847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_118
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 927470c13f17c314ca75dedf2520a229
+      internalID: 1376000456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_119
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1eb17a0be2748ca41937919fd8512558
+      internalID: 668428275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_120
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dd40aa5680691646aa76705d82f4434
+      internalID: -24027435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_121
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a26b45d01e9736d4981bdcba6c501ad0
+      internalID: 108290000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_122
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 614a2d1177c96514aa1e8f83be4ba4f1
+      internalID: -2131177192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KeyboardPromptTmpIcon_123
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d68d737fe39480458d1ae925a9ad7a8
+      internalID: -327733261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 64d5ba40110db1d4192a2a47a06ce164
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":128.0,"y":128.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      KeyboardPromptTmpIcon_0: -6303624743597806978
+      KeyboardPromptTmpIcon_1: 8007791801620679786
+      KeyboardPromptTmpIcon_10: -2755561805253294272
+      KeyboardPromptTmpIcon_100: -872315234
+      KeyboardPromptTmpIcon_101: 125541155
+      KeyboardPromptTmpIcon_102: -139738171
+      KeyboardPromptTmpIcon_103: -466369387
+      KeyboardPromptTmpIcon_104: 1290420493
+      KeyboardPromptTmpIcon_105: -1585337896
+      KeyboardPromptTmpIcon_106: -572113976
+      KeyboardPromptTmpIcon_107: -2008828471
+      KeyboardPromptTmpIcon_108: -1124582218
+      KeyboardPromptTmpIcon_109: 158940723
+      KeyboardPromptTmpIcon_11: -8474246669336265199
+      KeyboardPromptTmpIcon_110: 1893698276
+      KeyboardPromptTmpIcon_111: 2035384256
+      KeyboardPromptTmpIcon_112: 965151516
+      KeyboardPromptTmpIcon_113: -341918714
+      KeyboardPromptTmpIcon_114: 1622002502
+      KeyboardPromptTmpIcon_115: -1197800081
+      KeyboardPromptTmpIcon_116: -413500313
+      KeyboardPromptTmpIcon_117: 1551259847
+      KeyboardPromptTmpIcon_118: 1376000456
+      KeyboardPromptTmpIcon_119: 668428275
+      KeyboardPromptTmpIcon_12: 7694521622823195030
+      KeyboardPromptTmpIcon_120: -24027435
+      KeyboardPromptTmpIcon_121: 108290000
+      KeyboardPromptTmpIcon_122: -2131177192
+      KeyboardPromptTmpIcon_123: -327733261
+      KeyboardPromptTmpIcon_13: 4604871079823618042
+      KeyboardPromptTmpIcon_14: 1895965768386891442
+      KeyboardPromptTmpIcon_15: -867082359233451772
+      KeyboardPromptTmpIcon_16: 1186015464063582696
+      KeyboardPromptTmpIcon_17: -1517168717136884471
+      KeyboardPromptTmpIcon_18: 4112153356316967994
+      KeyboardPromptTmpIcon_19: 6587606868859631165
+      KeyboardPromptTmpIcon_2: 252888011828739530
+      KeyboardPromptTmpIcon_20: -5531114658342665597
+      KeyboardPromptTmpIcon_21: 5919256821443324274
+      KeyboardPromptTmpIcon_22: -6196806554561749692
+      KeyboardPromptTmpIcon_23: -1915990562038066986
+      KeyboardPromptTmpIcon_24: -2580299717534343502
+      KeyboardPromptTmpIcon_25: -9159015574150677159
+      KeyboardPromptTmpIcon_26: -4936353780264348245
+      KeyboardPromptTmpIcon_27: -7102179198464103370
+      KeyboardPromptTmpIcon_28: 5448597506577626511
+      KeyboardPromptTmpIcon_29: 8401111087853248021
+      KeyboardPromptTmpIcon_3: -9155379989304937184
+      KeyboardPromptTmpIcon_30: -5327878205128302813
+      KeyboardPromptTmpIcon_31: -8168541583755856105
+      KeyboardPromptTmpIcon_32: 1657209409482694773
+      KeyboardPromptTmpIcon_33: -4864881866743380208
+      KeyboardPromptTmpIcon_34: -3849920605712345826
+      KeyboardPromptTmpIcon_35: -6379662154373930232
+      KeyboardPromptTmpIcon_36: 8142743479246100677
+      KeyboardPromptTmpIcon_37: 6731165029792941968
+      KeyboardPromptTmpIcon_38: -4276587340427701262
+      KeyboardPromptTmpIcon_39: -3301457556976659445
+      KeyboardPromptTmpIcon_4: -5468176756869638134
+      KeyboardPromptTmpIcon_40: 8129814927988234569
+      KeyboardPromptTmpIcon_41: 7093533215003972022
+      KeyboardPromptTmpIcon_42: -1071772513270180259
+      KeyboardPromptTmpIcon_43: -1683879964201228128
+      KeyboardPromptTmpIcon_44: 5386444491959277218
+      KeyboardPromptTmpIcon_45: 617704579440998748
+      KeyboardPromptTmpIcon_46: 4246763120895830814
+      KeyboardPromptTmpIcon_47: 2489534275973964142
+      KeyboardPromptTmpIcon_48: 3401016255316958580
+      KeyboardPromptTmpIcon_49: -3315070878981750414
+      KeyboardPromptTmpIcon_5: 4846811298597073868
+      KeyboardPromptTmpIcon_50: 8113746551977711550
+      KeyboardPromptTmpIcon_51: -4405531859309173872
+      KeyboardPromptTmpIcon_52: 3425926614712113010
+      KeyboardPromptTmpIcon_53: 851278655184778937
+      KeyboardPromptTmpIcon_54: 1582840928694295354
+      KeyboardPromptTmpIcon_55: 3323917225710749188
+      KeyboardPromptTmpIcon_56: 1790245403671438565
+      KeyboardPromptTmpIcon_57: -237227851986719532
+      KeyboardPromptTmpIcon_58: 7636346421796548270
+      KeyboardPromptTmpIcon_59: -9012868161934222623
+      KeyboardPromptTmpIcon_6: -8883031658369056923
+      KeyboardPromptTmpIcon_60: 8823916317066370992
+      KeyboardPromptTmpIcon_61: -520072638328938386
+      KeyboardPromptTmpIcon_62: -1601340188477700578
+      KeyboardPromptTmpIcon_63: -4271458527824002477
+      KeyboardPromptTmpIcon_64: 4215155073679910965
+      KeyboardPromptTmpIcon_65: -3294173576779548587
+      KeyboardPromptTmpIcon_66: 1468523571685263540
+      KeyboardPromptTmpIcon_67: 6290283365671936218
+      KeyboardPromptTmpIcon_68: 6082133104584964001
+      KeyboardPromptTmpIcon_69: 5502086465470565060
+      KeyboardPromptTmpIcon_7: -1390709573552571276
+      KeyboardPromptTmpIcon_70: -6437963172165973801
+      KeyboardPromptTmpIcon_71: 659167016449886324
+      KeyboardPromptTmpIcon_72: -661092366643508248
+      KeyboardPromptTmpIcon_73: -986947010011041469
+      KeyboardPromptTmpIcon_74: -8178719362213299195
+      KeyboardPromptTmpIcon_75: 4840928485700940680
+      KeyboardPromptTmpIcon_76: 5039193458871635634
+      KeyboardPromptTmpIcon_77: -8734583765139269730
+      KeyboardPromptTmpIcon_78: -7053567399823125155
+      KeyboardPromptTmpIcon_79: -2967774221722236906
+      KeyboardPromptTmpIcon_8: 233503608816710127
+      KeyboardPromptTmpIcon_80: 2795917269428639066
+      KeyboardPromptTmpIcon_81: -1770927171
+      KeyboardPromptTmpIcon_82: 477158062
+      KeyboardPromptTmpIcon_83: -1093973228
+      KeyboardPromptTmpIcon_84: 634443304
+      KeyboardPromptTmpIcon_85: -1958397865
+      KeyboardPromptTmpIcon_86: 969502911
+      KeyboardPromptTmpIcon_87: -1445548022
+      KeyboardPromptTmpIcon_88: 1048624391
+      KeyboardPromptTmpIcon_89: -429636140
+      KeyboardPromptTmpIcon_9: -5294814717668810948
+      KeyboardPromptTmpIcon_90: -24582737
+      KeyboardPromptTmpIcon_91: 1134409287
+      KeyboardPromptTmpIcon_92: -295918709
+      KeyboardPromptTmpIcon_93: -1293477959
+      KeyboardPromptTmpIcon_94: -708893450
+      KeyboardPromptTmpIcon_95: -1252500852
+      KeyboardPromptTmpIcon_96: 611568750
+      KeyboardPromptTmpIcon_97: 1850731901
+      KeyboardPromptTmpIcon_98: 1703625300
+      KeyboardPromptTmpIcon_99: -1962282715
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

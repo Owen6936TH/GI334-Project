@@ -1,0 +1,1147 @@
+fileFormatVersion: 2
+guid: cfb5bb049e353b64eb14e4a3d6c58a74
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5560758652990153410
+    second: PlayStationPromptTmpIcon_0
+  - first:
+      213: 6547297426332427860
+    second: PlayStationPromptTmpIcon_1
+  - first:
+      213: 3223258401509763377
+    second: PlayStationPromptTmpIcon_2
+  - first:
+      213: -5370695092501953149
+    second: PlayStationPromptTmpIcon_3
+  - first:
+      213: -884873876365469496
+    second: PlayStationPromptTmpIcon_4
+  - first:
+      213: 8469918527893910576
+    second: PlayStationPromptTmpIcon_5
+  - first:
+      213: 3502136943998293042
+    second: PlayStationPromptTmpIcon_6
+  - first:
+      213: -873787959084616844
+    second: PlayStationPromptTmpIcon_7
+  - first:
+      213: 1702273473988917793
+    second: PlayStationPromptTmpIcon_8
+  - first:
+      213: -8136174765515339276
+    second: PlayStationPromptTmpIcon_9
+  - first:
+      213: -22700225147992478
+    second: PlayStationPromptTmpIcon_10
+  - first:
+      213: 5021625498611492071
+    second: PlayStationPromptTmpIcon_11
+  - first:
+      213: 6452487818722032829
+    second: PlayStationPromptTmpIcon_12
+  - first:
+      213: -2319494281868298045
+    second: PlayStationPromptTmpIcon_13
+  - first:
+      213: -5839738633707899759
+    second: PlayStationPromptTmpIcon_14
+  - first:
+      213: 3715242503220887721
+    second: PlayStationPromptTmpIcon_15
+  - first:
+      213: 1460704696909421777
+    second: PlayStationPromptTmpIcon_16
+  - first:
+      213: 3666414046903542745
+    second: PlayStationPromptTmpIcon_17
+  - first:
+      213: 6856648900184198045
+    second: PlayStationPromptTmpIcon_18
+  - first:
+      213: -6216055529100346176
+    second: PlayStationPromptTmpIcon_19
+  - first:
+      213: -8355727064392174411
+    second: PlayStationPromptTmpIcon_20
+  - first:
+      213: -8760543626826836144
+    second: PlayStationPromptTmpIcon_21
+  - first:
+      213: -1179825207124591116
+    second: PlayStationPromptTmpIcon_22
+  - first:
+      213: -7685750382505686759
+    second: PlayStationPromptTmpIcon_23
+  - first:
+      213: -2809760220378147701
+    second: PlayStationPromptTmpIcon_24
+  - first:
+      213: -3905711216925017468
+    second: PlayStationPromptTmpIcon_25
+  - first:
+      213: 8470511237063189358
+    second: PlayStationPromptTmpIcon_26
+  - first:
+      213: -7610013779552986496
+    second: PlayStationPromptTmpIcon_27
+  - first:
+      213: -2139961948320850207
+    second: PlayStationPromptTmpIcon_28
+  - first:
+      213: -4113175321546031095
+    second: PlayStationPromptTmpIcon_29
+  - first:
+      213: -4666570194328154721
+    second: PlayStationPromptTmpIcon_30
+  - first:
+      213: -233049321819020301
+    second: PlayStationPromptTmpIcon_31
+  - first:
+      213: 1361410526056995745
+    second: PlayStationPromptTmpIcon_32
+  - first:
+      213: -5096729036684971786
+    second: PlayStationPromptTmpIcon_33
+  - first:
+      213: 7234892639793752823
+    second: PlayStationPromptTmpIcon_34
+  - first:
+      213: -3787192811876004506
+    second: PlayStationPromptTmpIcon_35
+  - first:
+      213: -6838519525562809284
+    second: PlayStationPromptTmpIcon_36
+  - first:
+      213: 9064680331226092460
+    second: PlayStationPromptTmpIcon_37
+  - first:
+      213: 563233752319480480
+    second: PlayStationPromptTmpIcon_38
+  - first:
+      213: -2111966539610631137
+    second: PlayStationPromptTmpIcon_39
+  - first:
+      213: 5354004987643580672
+    second: PlayStationPromptTmpIcon_40
+  - first:
+      213: -5440322608276365587
+    second: PlayStationPromptTmpIcon_41
+  - first:
+      213: -8438742178045898101
+    second: PlayStationPromptTmpIcon_42
+  - first:
+      213: 4886833943458828254
+    second: PlayStationPromptTmpIcon_43
+  - first:
+      213: -3788181850986993149
+    second: PlayStationPromptTmpIcon_44
+  - first:
+      213: -8128591470570684653
+    second: PlayStationPromptTmpIcon_45
+  - first:
+      213: 7048627170396456897
+    second: PlayStationPromptTmpIcon_46
+  - first:
+      213: 6166703820575073372
+    second: PlayStationPromptTmpIcon_47
+  - first:
+      213: -4814729172888093367
+    second: PlayStationPromptTmpIcon_48
+  - first:
+      213: 4368202034746713450
+    second: PlayStationPromptTmpIcon_49
+  - first:
+      213: 7503291946077040831
+    second: PlayStationPromptTmpIcon_50
+  - first:
+      213: 6732480858135062652
+    second: PlayStationPromptTmpIcon_51
+  - first:
+      213: 5159596027749522982
+    second: PlayStationPromptTmpIcon_52
+  - first:
+      213: -2186444200719563671
+    second: PlayStationPromptTmpIcon_53
+  - first:
+      213: 2888971184874867323
+    second: PlayStationPromptTmpIcon_54
+  - first:
+      213: 5242811212505460275
+    second: PlayStationPromptTmpIcon_55
+  - first:
+      213: 4808685525346110349
+    second: PlayStationPromptTmpIcon_56
+  - first:
+      213: 7295376539251269342
+    second: PlayStationPromptTmpIcon_57
+  - first:
+      213: 8022840442382335455
+    second: PlayStationPromptTmpIcon_58
+  - first:
+      213: -7552911385692299871
+    second: PlayStationPromptTmpIcon_59
+  - first:
+      213: 5178735655389917931
+    second: PlayStationPromptTmpIcon_60
+  - first:
+      213: -246781876437291868
+    second: PlayStationPromptTmpIcon_61
+  - first:
+      213: 5722199230301946328
+    second: PlayStationPromptTmpIcon_62
+  - first:
+      213: -6942482935322752515
+    second: PlayStationPromptTmpIcon_63
+  - first:
+      213: 3739848577271656908
+    second: PlayStationPromptTmpIcon_64
+  - first:
+      213: 5840202628781785518
+    second: PlayStationPromptTmpIcon_65
+  - first:
+      213: 970049045642342514
+    second: PlayStationPromptTmpIcon_66
+  - first:
+      213: -6536581439429712369
+    second: PlayStationPromptTmpIcon_67
+  - first:
+      213: 3017065141909427863
+    second: PlayStationPromptTmpIcon_68
+  - first:
+      213: -349792580832493720
+    second: PlayStationPromptTmpIcon_69
+  - first:
+      213: -1883682572146047760
+    second: PlayStationPromptTmpIcon_70
+  - first:
+      213: -7446401487442330976
+    second: PlayStationPromptTmpIcon_71
+  - first:
+      213: 118856269653236434
+    second: PlayStationPromptTmpIcon_72
+  - first:
+      213: 3962829554217381776
+    second: PlayStationPromptTmpIcon_73
+  - first:
+      213: -8495723456681110042
+    second: PlayStationPromptTmpIcon_74
+  - first:
+      213: -1563009118581856416
+    second: PlayStationPromptTmpIcon_75
+  - first:
+      213: 4832989778250409989
+    second: PlayStationPromptTmpIcon_76
+  - first:
+      213: 5695945987905379361
+    second: PlayStationPromptTmpIcon_77
+  - first:
+      213: -662567487811347813
+    second: PlayStationPromptTmpIcon_78
+  - first:
+      213: 1562812630017109467
+    second: PlayStationPromptTmpIcon_79
+  - first:
+      213: -8544103936617607156
+    second: PlayStationPromptTmpIcon_80
+  - first:
+      213: 3503793496219124550
+    second: PlayStationPromptTmpIcon_81
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c268216888cb2d40800000000000000
+      internalID: 5560758652990153410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 456af57f15cacda50800000000000000
+      internalID: 6547297426332427860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 139684940705bbc20800000000000000
+      internalID: 3223258401509763377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 385cc7eb4457775b0800000000000000
+      internalID: -5370695092501953149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c89630d5eb48b3f0800000000000000
+      internalID: -884873876365469496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 034bd9b86023b8570800000000000000
+      internalID: 8469918527893910576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2345ac5def61a9030800000000000000
+      internalID: 3502136943998293042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4737fb11b7eafd3f0800000000000000
+      internalID: -873787959084616844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_8
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12afdaf94b0bf9710800000000000000
+      internalID: 1702273473988917793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_9
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f906f67820861f80800000000000000
+      internalID: -8136174765515339276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2668bb7f34a5faff0800000000000000
+      internalID: -22700225147992478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_11
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e428c709c560b540800000000000000
+      internalID: 5021625498611492071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_12
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbc36700c77db8950800000000000000
+      internalID: 6452487818722032829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_13
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c8b0b66d308fcfd0800000000000000
+      internalID: -2319494281868298045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_14
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19437b427a415fea0800000000000000
+      internalID: -5839738633707899759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_15
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a00aea5f513f8330800000000000000
+      internalID: 3715242503220887721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_16
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dcd705ce27754410800000000000000
+      internalID: 1460704696909421777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_17
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d320317628b1e230800000000000000
+      internalID: 3666414046903542745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9b4d0db8d5b72f50800000000000000
+      internalID: 6856648900184198045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_19
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ccfedb2e622cb9a0800000000000000
+      internalID: -6216055529100346176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_20
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b479c6618e7a0c80800000000000000
+      internalID: -8355727064392174411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_21
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0579cab9cfb4c6680800000000000000
+      internalID: -8760543626826836144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_22
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fd7940a93b60afe0800000000000000
+      internalID: -1179825207124591116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_23
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9190d6a7fbab65590800000000000000
+      internalID: -7685750382505686759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_24
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b84565067f9b109d0800000000000000
+      internalID: -2809760220378147701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_25
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48afcef67502cc9c0800000000000000
+      internalID: -3905711216925017468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e632b17671d4d8570800000000000000
+      internalID: 8470511237063189358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_27
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08a9aed79ccc36690800000000000000
+      internalID: -7610013779552986496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_28
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ee9b7d22f35d42e0800000000000000
+      internalID: -2139961948320850207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_29
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 900885c66d01be6c0800000000000000
+      internalID: -4113175321546031095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_30
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9d05aff1230d3fb0800000000000000
+      internalID: -4666570194328154721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_31
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f3e4d560ea04ccf0800000000000000
+      internalID: -233049321819020301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_32
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1abda1f09a3b4e210800000000000000
+      internalID: 1361410526056995745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayStationPromptTmpIcon_33
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f039fbd1f7c449b0800000000000000
+      internalID: -5096729036684971786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f6b4722c84c1fc2409aeef247122466c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":128.0,"y":128.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      PlayStationPromptTmpIcon_0: 5560758652990153410
+      PlayStationPromptTmpIcon_1: 6547297426332427860
+      PlayStationPromptTmpIcon_10: -22700225147992478
+      PlayStationPromptTmpIcon_11: 5021625498611492071
+      PlayStationPromptTmpIcon_12: 6452487818722032829
+      PlayStationPromptTmpIcon_13: -2319494281868298045
+      PlayStationPromptTmpIcon_14: -5839738633707899759
+      PlayStationPromptTmpIcon_15: 3715242503220887721
+      PlayStationPromptTmpIcon_16: 1460704696909421777
+      PlayStationPromptTmpIcon_17: 3666414046903542745
+      PlayStationPromptTmpIcon_18: 6856648900184198045
+      PlayStationPromptTmpIcon_19: -6216055529100346176
+      PlayStationPromptTmpIcon_2: 3223258401509763377
+      PlayStationPromptTmpIcon_20: -8355727064392174411
+      PlayStationPromptTmpIcon_21: -8760543626826836144
+      PlayStationPromptTmpIcon_22: -1179825207124591116
+      PlayStationPromptTmpIcon_23: -7685750382505686759
+      PlayStationPromptTmpIcon_24: -2809760220378147701
+      PlayStationPromptTmpIcon_25: -3905711216925017468
+      PlayStationPromptTmpIcon_26: 8470511237063189358
+      PlayStationPromptTmpIcon_27: -7610013779552986496
+      PlayStationPromptTmpIcon_28: -2139961948320850207
+      PlayStationPromptTmpIcon_29: -4113175321546031095
+      PlayStationPromptTmpIcon_3: -5370695092501953149
+      PlayStationPromptTmpIcon_30: -4666570194328154721
+      PlayStationPromptTmpIcon_31: -233049321819020301
+      PlayStationPromptTmpIcon_32: 1361410526056995745
+      PlayStationPromptTmpIcon_33: -5096729036684971786
+      PlayStationPromptTmpIcon_4: -884873876365469496
+      PlayStationPromptTmpIcon_5: 8469918527893910576
+      PlayStationPromptTmpIcon_6: 3502136943998293042
+      PlayStationPromptTmpIcon_7: -873787959084616844
+      PlayStationPromptTmpIcon_8: 1702273473988917793
+      PlayStationPromptTmpIcon_9: -8136174765515339276
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

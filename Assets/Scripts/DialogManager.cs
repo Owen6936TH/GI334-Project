@@ -11,6 +11,10 @@ public class DialogManager : MonoBehaviour
     [SerializeField]
     private GameObject[] eventPanels;
 
+    public bool HasOpenDialog =>
+        System.Array.Exists(dialogs, static dialog => dialog != null && dialog.gameObject.activeInHierarchy)
+        || System.Array.Exists(eventPanels, static panel => panel != null && panel.activeInHierarchy);
+
     public static DialogManager instance;
 
     void Awake()

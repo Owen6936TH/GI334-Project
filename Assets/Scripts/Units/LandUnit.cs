@@ -34,6 +34,7 @@ public enum LandUnitType
 
 public class LandUnit : Unit
 {
+    private const int PioneerToolsCost = 20;
     [SerializeField]
     private LandUnitType landUnitType;
     public LandUnitType LandUnitType { get { return landUnitType; } set { landUnitType = value; } }
@@ -128,23 +129,34 @@ public class LandUnit : Unit
         transportShip = null;
     }
 
+    private bool CanStartPioneerAction => landUnitType == LandUnitType.HardyPioneers
+        && unitStatus == UnitStatus.None && !isMoving && curHex != null;
+
+    private bool IsClearableForest => curHex.HasForest
+        && curHex.HexType != HexType.Ocean && curHex.HexType != HexType.Mountains
+        && curHex.HexType != HexType.Hills;
+
+    private bool IsSettlementTerrain => !curHex.HasForest
+        && curHex.HexType != HexType.Ocean && curHex.HexType != HexType.Mountains;
+
+    public bool CanClearLand => CanStartPioneerAction && IsClearableForest
+        && toolsNum >= PioneerToolsCost;
+
+    public bool CanBuildSettlement => CanStartPioneerAction && !curHex.HasTown
+        && IsSettlementTerrain && toolsNum >= PioneerToolsCost
+        && !gameMgr.CheckIfAroundHexHasTown(curHex);
+
     public void ClearingLand()
     {
-        if (unitStatus == UnitStatus.Clearing)
+        if (!CanStartPioneerAction)
             return;
 
-        if (landUnitType != LandUnitType.HardyPioneers)
-            return;
-
-        if (curHex.HexType == HexType.Ocean || curHex.HexType == HexType.Mountains
-            || curHex.HexType == HexType.Hills || !curHex.HasForest)
+        if (!IsClearableForest)
         {
-            //warning has to be cleared land
             Debug.Log("Must be on Forest");
         }
-        else if (toolsNum < 20)
+        else if (!CanClearLand)
         {
-            //warning not enough tools
             Debug.Log("Not enough tools");
             uiMgr.ShowColonyNotEnoughToolsText(toolsNum);
         }
@@ -152,34 +164,27 @@ public class LandUnit : Unit
         {
             Debug.Log("Clearing");
             unitStatus = UnitStatus.Clearing;
-            toolsNum -= 20;
+            toolsNum -= PioneerToolsCost;
             ChangeStatusIcon();
         }
     }
 
     public void BuildSettlement()
     {
-        if (unitStatus == UnitStatus.Building || curHex.HasTown)
+        if (!CanStartPioneerAction || curHex.HasTown)
             return;
 
-        if (landUnitType != LandUnitType.HardyPioneers)
-            return;
-
-        Debug.Log("Build Settlement");
-
-        if (curHex.HexType == HexType.Ocean || curHex.HexType == HexType.Mountains || curHex.HasForest)
+        if (!IsSettlementTerrain)
         {
-            //warning has to be cleared land
             Debug.Log("Must be on Cleared Land");
             uiMgr.ShowColonyClearLandText();
         }
-        else if (toolsNum < 20)
+        else if (toolsNum < PioneerToolsCost)
         {
-            //warning not enough tools
             Debug.Log("Not enough tools");
             uiMgr.ShowColonyNotEnoughToolsText(toolsNum);
         }
-        else if (gameMgr.CheckIfAroundHexHasTown(curHex))
+        else if (!CanBuildSettlement)
         {
             Debug.Log("Must not be next to another town or village");
             uiMgr.ShowColonyHasOtherTownAroundText();
@@ -188,7 +193,7 @@ public class LandUnit : Unit
         {
             Debug.Log("Building");
             unitStatus = UnitStatus.Building;
-            toolsNum -= 20;
+            toolsNum -= PioneerToolsCost;
             ChangeStatusIcon();
         }
     }

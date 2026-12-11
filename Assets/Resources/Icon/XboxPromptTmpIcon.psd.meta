@@ -1,0 +1,1057 @@
+fileFormatVersion: 2
+guid: 26db55c65b996974cbb304b6de6ee475
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2367672428323990491
+    second: XboxPromptTmpIcon_0
+  - first:
+      213: 3873478065551984143
+    second: XboxPromptTmpIcon_1
+  - first:
+      213: -2632274148905633399
+    second: XboxPromptTmpIcon_2
+  - first:
+      213: 2947360166714017067
+    second: XboxPromptTmpIcon_3
+  - first:
+      213: 5427485899318338220
+    second: XboxPromptTmpIcon_4
+  - first:
+      213: -5689620199201394992
+    second: XboxPromptTmpIcon_5
+  - first:
+      213: -509161428496882301
+    second: XboxPromptTmpIcon_6
+  - first:
+      213: 1424586211639908463
+    second: XboxPromptTmpIcon_7
+  - first:
+      213: -5666012301044295761
+    second: XboxPromptTmpIcon_8
+  - first:
+      213: -9162892548817537012
+    second: XboxPromptTmpIcon_9
+  - first:
+      213: 2078018523711618890
+    second: XboxPromptTmpIcon_10
+  - first:
+      213: 2953748690248947684
+    second: XboxPromptTmpIcon_11
+  - first:
+      213: -75519667639244247
+    second: XboxPromptTmpIcon_12
+  - first:
+      213: 2946366837083843652
+    second: XboxPromptTmpIcon_13
+  - first:
+      213: -6498302261275968771
+    second: XboxPromptTmpIcon_14
+  - first:
+      213: 3735170068278672451
+    second: XboxPromptTmpIcon_15
+  - first:
+      213: -294306984788649536
+    second: XboxPromptTmpIcon_16
+  - first:
+      213: 326098846902501007
+    second: XboxPromptTmpIcon_17
+  - first:
+      213: -1082607749501085630
+    second: XboxPromptTmpIcon_18
+  - first:
+      213: -2234978809736094248
+    second: XboxPromptTmpIcon_19
+  - first:
+      213: -6160343329377152470
+    second: XboxPromptTmpIcon_20
+  - first:
+      213: 2482954813988072432
+    second: XboxPromptTmpIcon_21
+  - first:
+      213: -1233324429350971454
+    second: XboxPromptTmpIcon_22
+  - first:
+      213: 3974966097973659840
+    second: XboxPromptTmpIcon_23
+  - first:
+      213: -6918284818678283175
+    second: XboxPromptTmpIcon_24
+  - first:
+      213: -7376249042069360407
+    second: XboxPromptTmpIcon_25
+  - first:
+      213: 9083287029513955873
+    second: XboxPromptTmpIcon_26
+  - first:
+      213: -1313648985959327521
+    second: XboxPromptTmpIcon_27
+  - first:
+      213: 3239421075811380335
+    second: XboxPromptTmpIcon_28
+  - first:
+      213: -8963708816086342243
+    second: XboxPromptTmpIcon_29
+  - first:
+      213: 6755379481593360244
+    second: XboxPromptTmpIcon_30
+  - first:
+      213: 3069982391112379477
+    second: XboxPromptTmpIcon_31
+  - first:
+      213: -305280308405282076
+    second: XboxPromptTmpIcon_32
+  - first:
+      213: -1608138638362087389
+    second: XboxPromptTmpIcon_33
+  - first:
+      213: 3810796013168341580
+    second: XboxPromptTmpIcon_34
+  - first:
+      213: 3702955683978743758
+    second: XboxPromptTmpIcon_35
+  - first:
+      213: -2332431487882854122
+    second: XboxPromptTmpIcon_36
+  - first:
+      213: -7775824102187413882
+    second: XboxPromptTmpIcon_37
+  - first:
+      213: 573659862422970428
+    second: XboxPromptTmpIcon_38
+  - first:
+      213: 3545143556735522661
+    second: XboxPromptTmpIcon_39
+  - first:
+      213: 8615197307873508924
+    second: XboxPromptTmpIcon_40
+  - first:
+      213: -7242613117304143415
+    second: XboxPromptTmpIcon_41
+  - first:
+      213: -9086498750340721644
+    second: XboxPromptTmpIcon_42
+  - first:
+      213: -457766315661881113
+    second: XboxPromptTmpIcon_43
+  - first:
+      213: 4448447314724342746
+    second: XboxPromptTmpIcon_44
+  - first:
+      213: 7502028252637235814
+    second: XboxPromptTmpIcon_45
+  - first:
+      213: 2800024704268928477
+    second: XboxPromptTmpIcon_46
+  - first:
+      213: 5361304035262113589
+    second: XboxPromptTmpIcon_47
+  - first:
+      213: 7149543772735872778
+    second: XboxPromptTmpIcon_48
+  - first:
+      213: 3405130609021246624
+    second: XboxPromptTmpIcon_49
+  - first:
+      213: 8106124646980274606
+    second: XboxPromptTmpIcon_50
+  - first:
+      213: -2444327186956348586
+    second: XboxPromptTmpIcon_51
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 524134d8876542fd0800000000000000
+      internalID: -2367672428323990491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f064e7e27cb51c530800000000000000
+      internalID: 3873478065551984143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9893903ab98487bd0800000000000000
+      internalID: -2632274148905633399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b250022b47027e820800000000000000
+      internalID: 2947360166714017067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca2af4c5bad425b40800000000000000
+      internalID: 5427485899318338220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dea6bfd2986a01b0800000000000000
+      internalID: -5689620199201394992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 385ec11e0681fe8f0800000000000000
+      internalID: -509161428496882301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6857b89c9525c310800000000000000
+      internalID: 1424586211639908463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_8
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa7d24ff4d74e51b0800000000000000
+      internalID: -5666012301044295761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_9
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0838a026cdd6d080800000000000000
+      internalID: -9162892548817537012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4f338666da96dc10800000000000000
+      internalID: 2078018523711618890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_11
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e7501eb8c2ddf820800000000000000
+      internalID: 2953748690248947684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_12
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92aaecc2343b3fef0800000000000000
+      internalID: -75519667639244247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_13
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44caf5e170993e820800000000000000
+      internalID: 2946366837083843652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_14
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfa3789d58461d5a0800000000000000
+      internalID: -6498302261275968771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_15
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34cfb67236df5d330800000000000000
+      internalID: 3735170068278672451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_16
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c991cc4b596aebf0800000000000000
+      internalID: -294306984788649536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_17
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8eb94b6c29868400800000000000000
+      internalID: 326098846902501007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24817ebdcfdc9f0f0800000000000000
+      internalID: -1082607749501085630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_19
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dd972d2d92cbf0e0800000000000000
+      internalID: -2234978809736094248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_20
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a22170e7160128aa0800000000000000
+      internalID: -6160343329377152470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_21
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fbea118f3a357220800000000000000
+      internalID: 2482954813988072432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_22
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c759b747f952eee0800000000000000
+      internalID: -1233324429350971454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_23
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c8c0f71b9ae92730800000000000000
+      internalID: 3974966097973659840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_24
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95404bfac905dff90800000000000000
+      internalID: -6918284818678283175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_25
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e0f3a8c39c42a990800000000000000
+      internalID: -7376249042069360407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12aa7139d615e0e70800000000000000
+      internalID: 9083287029513955873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_27
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd89750153bf4cde0800000000000000
+      internalID: -1313648985959327521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_28
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6ca6a52e4cb4fc20800000000000000
+      internalID: 3239421075811380335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_29
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d95e223d2528a9380800000000000000
+      internalID: -8963708816086342243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_30
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47fa553d8ddefbd50800000000000000
+      internalID: 6755379481593360244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_31
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55c25f028b4ca9a20800000000000000
+      internalID: 3069982391112379477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_32
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ead49c4d2d63cbf0800000000000000
+      internalID: -305280308405282076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: XboxPromptTmpIcon_33
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 320f8debd6ebea9e0800000000000000
+      internalID: -1608138638362087389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6111eb4a7f46e7a4895cf55f6e3b298a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":128.0,"y":128.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      XboxPromptTmpIcon_0: -2367672428323990491
+      XboxPromptTmpIcon_1: 3873478065551984143
+      XboxPromptTmpIcon_10: 2078018523711618890
+      XboxPromptTmpIcon_11: 2953748690248947684
+      XboxPromptTmpIcon_12: -75519667639244247
+      XboxPromptTmpIcon_13: 2946366837083843652
+      XboxPromptTmpIcon_14: -6498302261275968771
+      XboxPromptTmpIcon_15: 3735170068278672451
+      XboxPromptTmpIcon_16: -294306984788649536
+      XboxPromptTmpIcon_17: 326098846902501007
+      XboxPromptTmpIcon_18: -1082607749501085630
+      XboxPromptTmpIcon_19: -2234978809736094248
+      XboxPromptTmpIcon_2: -2632274148905633399
+      XboxPromptTmpIcon_20: -6160343329377152470
+      XboxPromptTmpIcon_21: 2482954813988072432
+      XboxPromptTmpIcon_22: -1233324429350971454
+      XboxPromptTmpIcon_23: 3974966097973659840
+      XboxPromptTmpIcon_24: -6918284818678283175
+      XboxPromptTmpIcon_25: -7376249042069360407
+      XboxPromptTmpIcon_26: 9083287029513955873
+      XboxPromptTmpIcon_27: -1313648985959327521
+      XboxPromptTmpIcon_28: 3239421075811380335
+      XboxPromptTmpIcon_29: -8963708816086342243
+      XboxPromptTmpIcon_3: 2947360166714017067
+      XboxPromptTmpIcon_30: 6755379481593360244
+      XboxPromptTmpIcon_31: 3069982391112379477
+      XboxPromptTmpIcon_32: -305280308405282076
+      XboxPromptTmpIcon_33: -1608138638362087389
+      XboxPromptTmpIcon_4: 5427485899318338220
+      XboxPromptTmpIcon_5: -5689620199201394992
+      XboxPromptTmpIcon_6: -509161428496882301
+      XboxPromptTmpIcon_7: 1424586211639908463
+      XboxPromptTmpIcon_8: -5666012301044295761
+      XboxPromptTmpIcon_9: -9162892548817537012
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
