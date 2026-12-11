@@ -42,6 +42,10 @@ Paths below are relative to `Assets/Scripts/` unless specified.
 | Europe and cargo | `EuropeManager.cs`, `Product/`, `UI/StockDrag.cs`, `UI/StockSlot.cs`, `UI/CargoSlot.cs`, `UI/ToNewWorldSlot.cs` | Separate lists track docked and transiting ships. Markets have bid and ask prices affected by stock. Europe supports purchases, training, periodic immigration, and passenger departures. |
 | UI and data | `UI/PlayerHUD.cs`, `UI/UIManager.cs`, `DialogManager.cs`, the `*SO/` directories, `Assets/Prefabs/`, `Assets/Scenes/` | The map HUD shows time, gold, unit state, and context-sensitive controls. ScriptableObjects define factions, terrain, units, products, and dialogue. Scene Inspector arrays and prefab references connect much of the runtime. Check serialized indices and callbacks before changing data order or signatures. |
 
+Button prompt sprite assets for keyboard, PlayStation, and Xbox are in `Assets/Resources/Icon/`. TextMesh Pro supports these icons inline through `<sprite>` tags. The project's TextMesh Pro settings use `KeyboardPromptTmpIcon.asset` as the default sprite asset.
+
+
+
 ## Work remaining before a public demo
 
 This backlog reflects source and scene inspection on December 11, 2026. Runtime behavior and standalone builds still need verification. The priorities below are proposed for a short, self-contained demo.

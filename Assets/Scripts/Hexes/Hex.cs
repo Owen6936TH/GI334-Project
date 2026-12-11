@@ -99,7 +99,15 @@ public class Hex : MonoBehaviour, IPointerClickHandler
 
     [SerializeField]
     private Town town;
-    public Town Town { get { return town; } set { town = value; } }
+    public Town Town
+    {
+        get { return town; }
+        set
+        {
+            town = value;
+            UpdateTownVisibility(darkSprite.gameObject.activeSelf);
+        }
+    }
 
     [SerializeField]
     private List<Unit> unitsInHex = new List<Unit>();
@@ -172,6 +180,8 @@ public class Hex : MonoBehaviour, IPointerClickHandler
                 moveCost += 1;
             }
         }
+
+        ToggleDark(true);
     }
 
     public void ToggleAllBasicText(bool flag)
@@ -209,6 +219,15 @@ public class Hex : MonoBehaviour, IPointerClickHandler
     private void ToggleDark(bool flag)
     {
         darkSprite.gameObject.SetActive(flag);
+        terrainSprite.enabled = !flag;
+        forestSprite.enabled = !flag;
+        UpdateTownVisibility(flag);
+    }
+
+    private void UpdateTownVisibility(bool unexplored)
+    {
+        if (town != null)
+            town.gameObject.SetActive(!unexplored);
     }
 
     public void DiscoverHex()
@@ -220,8 +239,10 @@ public class Hex : MonoBehaviour, IPointerClickHandler
 
     public void SeenHex()
     {
+        if (darkSprite.gameObject.activeSelf)
+            return;
+
         ToggleFog(true);
-        ToggleDark(false);
         visible = false;
     }
 
