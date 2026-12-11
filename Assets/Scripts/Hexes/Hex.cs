@@ -67,7 +67,7 @@ public class Hex : MonoBehaviour, IPointerClickHandler
 
     [SerializeField]
     private int moveCost = 1;
-    public int MoveCost { get { return moveCost; } }
+    public int MoveCost => moveCost + (hasForest ? 1 : 0);
 
     [Header("Terrain")]
     [SerializeField]
@@ -177,7 +177,6 @@ public class Hex : MonoBehaviour, IPointerClickHandler
             {
                 RandomForestSprite(forestSprites);
                 hasForest = true;
-                moveCost += 1;
             }
         }
 
