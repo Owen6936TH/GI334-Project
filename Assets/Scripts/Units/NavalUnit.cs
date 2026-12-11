@@ -35,6 +35,7 @@ public class NavalUnit : Unit
     [SerializeField]
     private List<Cargo> cargoList = new List<Cargo>();
     public List<Cargo> CargoList { get { return cargoList; } set { cargoList = value; } }
+    public bool HasRoomForPassenger => passengers.Count + cargoList.Count < cargoHoldNum;
 
     public void UnitInit(GameManager gameMgr, Faction fact, NavalUnitData data)
     {

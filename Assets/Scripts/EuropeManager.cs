@@ -71,12 +71,23 @@ public class EuropeManager : MonoBehaviour
 
     public void AllowToGoToEurope()
     {
+        if (curShip == null || curShip.CurHex == null)
+            return;
+
         ShipInTransit shipInTransit = new ShipInTransit(curShip, EUROPE_DISTANCE);
         shipsToEurope.Add(shipInTransit);
 
         GameManager.instance.LeaveSeenFogAroundUnit(curShip);
-        curShip.CurHex.UnitsInHex.Remove(curShip);
+        curShip.CurHex.UnitsInHex.RemoveAll(unit => unit == curShip);
         curShip.CurHex = null;
+        foreach (LandUnit passenger in curShip.Passengers)
+        {
+            if (passenger.CurHex != null)
+                passenger.CurHex.UnitsInHex.RemoveAll(unit => unit == passenger);
+
+            passenger.CurHex = null;
+            passenger.gameObject.SetActive(false);
+        }
         curShip.gameObject.SetActive(false);
     }
 
@@ -95,12 +106,7 @@ public class EuropeManager : MonoBehaviour
                 //Passenger arrives Europe
                 foreach (LandUnit passenger in shipInTransit.Ship.Passengers)
                 {
-                    if (passenger.CurHex != null)
-                        passenger.CurHex.UnitsInHex.RemoveAll(unit => unit == passenger);
-
-                    passenger.CurHex = null;
                     passenger.UnitStatus = UnitStatus.None;
-                    passenger.gameObject.SetActive(false);
                     passenger.LeaveTransportShip();
                     landUnitsInEurope.Add(passenger);
                 }
@@ -132,8 +138,7 @@ public class EuropeManager : MonoBehaviour
             {
                 NavalUnit ship = shipInTransit.Ship;
 
-                //Show up in Map01
-                GameManager.instance.CheckToGenerateShipFromEurope(ship);
+                GameManager.instance.ArriveFromEurope(ship);
                 shipsReachNewWorld.Add(shipInTransit);
             }
             else
@@ -168,13 +173,10 @@ public class EuropeManager : MonoBehaviour
 
     public void AllowToGoToNewWorld(NavalUnit ship)
     {
-        ShipInTransit shipInTransit = new ShipInTransit(ship, EUROPE_DISTANCE);
+        if (!shipsInEurope.Remove(ship))
+            return;
 
-        if (!shipsFromEurope.Contains(shipInTransit))
-            shipsFromEurope.Add(shipInTransit);
-
-        shipsInEurope.Remove(ship);
-
+        shipsFromEurope.Add(new ShipInTransit(ship, EUROPE_DISTANCE));
         UIManager.instance.UpdateIconsFromEuropeToNewWorld();
     }
 
@@ -184,15 +186,11 @@ public class EuropeManager : MonoBehaviour
 
         foreach (LandUnit landUnit in landUnitsInEurope)
         {
-            if (landUnit.UnitType == UnitType.Land && landUnit.UnitStatus == UnitStatus.ToBoard)
+            if (landUnit.UnitStatus == UnitStatus.ToBoard && landUnit.TryBoardShip(ship))
             {
-                if ((ship.Passengers.Count + ship.CargoList.Count) < ship.CargoHoldNum)
-                {
-                    landUnit.BoardingShip(ship);
-                    landUnit.transform.localPosition = Vector3.zero;
-                    landUnit.gameObject.SetActive(false);
-                    unitsToRemove.Add(landUnit);
-                }
+                landUnit.transform.localPosition = Vector3.zero;
+                landUnit.gameObject.SetActive(false);
+                unitsToRemove.Add(landUnit);
             }
         }
 

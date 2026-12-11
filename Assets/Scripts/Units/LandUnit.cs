@@ -205,12 +205,16 @@ public class LandUnit : Unit
         }
     }
 
-    public void BoardingShip(NavalUnit ship)
+    public bool TryBoardShip(NavalUnit ship)
     {
+        if (ship == null || transportShip != null || !ship.HasRoomForPassenger)
+            return false;
+
         ship.Passengers.Add(this);
         transportShip = ship;
         gameObject.transform.parent = ship.PassengerParent.transform;
         unitStatus = UnitStatus.OnBoard;
+        return true;
     }
 
     public override void StayOnHex(Hex hex)
@@ -231,7 +235,6 @@ public class LandUnit : Unit
         //Check again if this ship can be boarded
         NavalUnit ship = gameMgr.CheckIfHexHasOurShipToBoard(hex);
 
-        if (ship != null)
-            BoardingShip(ship);
+        TryBoardShip(ship);
     }
 }

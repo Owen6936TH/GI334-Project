@@ -65,6 +65,8 @@ public class StockSlot : MonoBehaviour, IDropHandler
     public void StockInitEurope(int id)
     {
         town = null;
+        image.rectTransform.anchoredPosition = new Vector2(0, -59);
+        stockText.rectTransform.anchoredPosition = new Vector2(0, 24);
         InitIcon(id);
     }
 

@@ -762,11 +762,9 @@ public class GameManager : MonoBehaviour
     {
         foreach (Unit unit in hex.UnitsInHex)
         {
-            if (unit is NavalUnit ship && ship != null && ship.Faction == playerFaction)
-            {
-                if (ship.Passengers.Count < ship.CargoHoldNum)
-                    return ship;
-            }
+            if (unit is NavalUnit ship && ship != null && ship.Faction == playerFaction
+                && ship.HasRoomForPassenger)
+                return ship;
         }
         return null;
     }
@@ -862,40 +860,30 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private void MoveEuropeanShip(NavalUnit ship)
+    public void ArriveFromEurope(NavalUnit ship)
     {
+        if (ship == null)
+            return;
+
         int x = WIDTH - 2; //near right edge of a map
         int y = Random.Range(0, HEIGHT);
         Hex hex = allHexes[x, y];
 
-        Debug.Log($"Position: {hex.Pos}");
+        if (ship.CurHex != null)
+            ship.CurHex.UnitsInHex.RemoveAll(unit => unit == ship);
+        if (!playerFaction.Units.Contains(ship))
+            playerFaction.Units.Add(ship);
 
         ship.SetupPosition(hex);
         ship.transform.position = ship.CurPos;
         ship.UnitStatus = UnitStatus.None;
+        hex.UnitsInHex.Add(ship);
         ship.UpdatePassengerPositions(hex);
         ship.gameObject.SetActive(true);
 
         ClearDarkFogAroundUnit(ship);
         SelectPlayerUnit(ship);
-        CameraController.instance.MoveCamera(ship.CurPos);
         ship.Visible = true;
-    }
-
-    public void CheckToGenerateShipFromEurope(NavalUnit ship)
-    {
-        int y = Random.Range(0, HEIGHT);
-
-        if (!playerFaction.Units.Contains(ship))
-        {
-            Debug.Log("New Ship");
-            GenerateEuropeanShip(playerFaction, y);
-        }
-        else
-        {
-            Debug.Log("Old Ship");
-            MoveEuropeanShip(ship);
-        }
     }
 
     private IEnumerator ShowCasualtyReportWait(float seconds)
@@ -1052,16 +1040,12 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    //Ship bought from Europe in Map01 as hidden ship at x, y (0, 0)
     public NavalUnit GenerateHiddenShip(int id)
     {
-        Hex hex = allHexes[0, 0];
-
-        GameObject obj = Instantiate(navalUnitPrefab, hex.Pos, Quaternion.identity, playerFaction.UnitParent);
+        GameObject obj = Instantiate(navalUnitPrefab, playerFaction.UnitParent);
         NavalUnit ship = obj.GetComponent<NavalUnit>();
 
         ship.UnitInit(this, playerFaction, navalUnitData[id]);
-        ship.SetupPosition(hex);
         playerFaction.Units.Add(ship);
         ship.UnitStatus = UnitStatus.Hidden;
 
@@ -1113,15 +1097,11 @@ public class GameManager : MonoBehaviour
 
         foreach (Unit unit in hex.UnitsInHex)
         {
-            if (unit.UnitType == UnitType.Land && unit.UnitStatus == UnitStatus.ToBoard)
+            if (unit is LandUnit landUnit && landUnit.Faction == faction
+                && landUnit.UnitStatus == UnitStatus.ToBoard && landUnit.TryBoardShip(ship))
             {
-                if ((ship.Passengers.Count + ship.CargoList.Count) < ship.CargoHoldNum)
-                {
-                    LandUnit landUnit = (LandUnit)unit;
-                    landUnit.BoardingShip(ship);
-                    landUnit.gameObject.SetActive(false);
-                    unitsToRemove.Add(unit);
-                }
+                landUnit.gameObject.SetActive(false);
+                unitsToRemove.Add(landUnit);
             }
         }
 
