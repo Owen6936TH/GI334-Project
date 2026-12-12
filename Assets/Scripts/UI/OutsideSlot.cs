@@ -24,11 +24,12 @@ public class OutsideSlot : MonoBehaviour, IDropHandler
             || !eventData.pointerDrag.TryGetComponent(out UnitDrag unitDrag))
             return;
 
-        unitDrag.IconParent = transform;
+        unitDrag.SetIconHome(transform);
 
-        unitDrag.QuitOldTerrainSlot(); //old slot remove this labor
+        unitDrag.LeaveTownJob();
         unitDrag.LandUnit.UnitStatus = UnitStatus.None;
         unitDrag.CheckStatusIcon();
         UIManager.instance.ShowManagementFeedback($"{unitDrag.LandUnit.UnitName} is available for work.");
+        UIManager.instance.RefreshWorkshop();
     }
 }

@@ -13,7 +13,7 @@ public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
 
     [SerializeField]
     private Transform iconParent;
-    public Transform IconParent { get { return iconParent; } set { iconParent = value; } }
+    private float iconScale = 1;
 
     [SerializeField]
     private TerrainSlot terrainSlot;
@@ -59,6 +59,8 @@ public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
     {
         unitImage.sprite = landUnit.UnitSprite.sprite;
         this.landUnit = landUnit;
+        if (statusIcon != null)
+            statusIcon.raycastTarget = false;
     }
 
     public void OnBeginDrag(PointerEventData eventData)
@@ -86,12 +88,24 @@ public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
             return;
 
         transform.SetParent(iconParent, false);
-        transform.localScale = Vector3.one;
+        transform.localScale = Vector3.one * iconScale;
         unitImage.rectTransform.anchoredPosition = Vector2.zero;
         unitImage.raycastTarget = true;
     }
 
-    public void QuitOldTerrainSlot()
+    public void SetIconHome(Transform parent, float scale = 1)
+    {
+        iconParent = parent;
+        iconScale = scale;
+    }
+
+    public void LeaveTownJob()
+    {
+        LeaveTerrainSlot();
+        GameManager.instance.CurTown.RemoveWorkshopWorker(landUnit);
+    }
+
+    public void LeaveTerrainSlot()
     {
         if (terrainSlot != null)
         {

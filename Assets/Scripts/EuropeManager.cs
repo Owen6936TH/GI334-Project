@@ -209,16 +209,22 @@ public class EuropeManager : MonoBehaviour
 
     public void RandomImmigrantsToNewWorld()
     {
-        int n = Random.Range(0, 100);
+        if (Random.Range(0, 100) >= 10)
+            return;
 
-        if (n < 10)
+        LandUnitData[] units = GameManager.instance.LandUnitData;
+        var eligibleUnits = new List<int>();
+        for (int i = 0; i < units.Length; i++)
         {
-            int max = GameManager.instance.LandUnitData.Length;
-            int id = Random.Range(0, max);
-            if (id == 3 || id == 4)//Indian
-                return;
-            UIManager.instance.CreateRandomImmigrantsUnitDragInEuropePort(id);
-            DialogManager.instance.ImmigrantsNotification(id);
+            if (units[i].CanArriveInEurope)
+                eligibleUnits.Add(i);
         }
+
+        if (eligibleUnits.Count == 0)
+            return;
+
+        int id = eligibleUnits[Random.Range(0, eligibleUnits.Count)];
+        UIManager.instance.CreateRandomImmigrantsUnitDragInEuropePort(id);
+        DialogManager.instance.ImmigrantsNotification(id);
     }
 }

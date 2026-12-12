@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 018_RumDistillers
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Rum Distillers
-  trainingDescription: Rum production specialist. Workshop role is pending.
+  trainingDescription: Double rum production from sugar.
   landUnitType: 18
   strength: 1
   movePointMax: 3

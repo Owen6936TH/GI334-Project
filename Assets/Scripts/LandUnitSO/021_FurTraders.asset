@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 021_FurTraders
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Fur Traders
-  trainingDescription: Coat production specialist. Workshop role is pending.
+  trainingDescription: Double coat production from furs.
   landUnitType: 21
   strength: 1
   movePointMax: 3

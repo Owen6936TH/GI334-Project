@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 009_Carpenters
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Carpenters
-  trainingDescription: Construction specialist. Workshop role is pending.
+  trainingDescription: Construction specialist. Building production is planned.
   landUnitType: 9
   strength: 1
   movePointMax: 3
@@ -23,3 +23,4 @@ MonoBehaviour:
   hasMusket: 0
   hasHorse: 0
   price: 1600
+  excludeFromEurope: 1

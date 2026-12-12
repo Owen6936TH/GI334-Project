@@ -20,6 +20,8 @@ public enum Nation
 
 public class Faction : MonoBehaviour
 {
+    private const int StartingGold = 1200;
+
     [SerializeField]
     private Nation nation;
     public Nation Nation { get { return nation; } }
@@ -64,8 +66,7 @@ public class Faction : MonoBehaviour
     private bool isTropicalNatives;
     public bool IsTropicalNatives { get { return isTropicalNatives; } }
 
-    [SerializeField]
-    private int money = 1000;
+    private int money;
     public int Money { get { return money; } set { money = value; } }
 
     [SerializeField]
@@ -94,6 +95,7 @@ public class Faction : MonoBehaviour
 
     public void FactionInit(FactionData data)
     {
+        money = StartingGold;
         nation = data.nation;
         isEuropean = data.isEuropean;
         flagIcon = data.flagIcon;

@@ -88,13 +88,14 @@ public class TerrainSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler
 
         GameObject unitObj = eventData.pointerDrag;
 
-        unitDrag.QuitOldTerrainSlot(); //old slot remove this labor
+        unitDrag.LeaveTownJob();
         unitDrag.WorkAtNewTerrainSlot(this); //this slot is remembered in this labor
 
-        unitDrag.IconParent = laborParent;
+        unitDrag.SetIconHome(laborParent);
         unitObj.transform.position = laborParent.position;
 
         unitDrag.LandUnit.UnitStatus = UnitStatus.WorkInField;
+        unitDrag.CheckStatusIcon();
         hex.Labor = unitDrag.LandUnit;
 
         uiMgr.SelectProfession(this);

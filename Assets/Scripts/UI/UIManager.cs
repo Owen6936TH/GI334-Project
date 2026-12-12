@@ -10,6 +10,10 @@ public class UIManager : MonoBehaviour
     private GameObject townPanel;
     public GameObject TownPanel { get { return townPanel; } set { townPanel = value; } }
 
+    [SerializeField] private RectTransform colonyHeader;
+    [SerializeField] private RectTransform warehousePanel;
+    private WorkshopPanel workshop;
+
     [SerializeField]
     private TerrainSlot centerSlot;
 
@@ -305,7 +309,7 @@ public class UIManager : MonoBehaviour
     {
         foreach (Unit unit in hex.UnitsInHex)
         {
-            if (unit.UnitStatus == UnitStatus.WorkInField)
+            if (unit != null && (unit.UnitStatus == UnitStatus.WorkInField || unit.UnitStatus == UnitStatus.WorkInTown))
                 unit.gameObject.SetActive(false);
         }
     }
@@ -342,7 +346,7 @@ public class UIManager : MonoBehaviour
                 UnitDrag unitDrag = unitObj.GetComponent<UnitDrag>();
                 unitDrag.UnitInit((LandUnit)terrainSlot.Hex.Labor);
 
-                unitDrag.IconParent = terrainSlot.LaborParent;
+                unitDrag.SetIconHome(terrainSlot.LaborParent);
                 unitDrag.WorkAtNewTerrainSlot(terrainSlot);
             }
         }
@@ -358,12 +362,16 @@ public class UIManager : MonoBehaviour
             DestroyAllShipIcons();
             DisableAllCargoSlots(cargoSlots);
             DeleteAllCargoDragsInSlots(cargoSlots);
+            workshop?.Show(false);
         }
         townPanel.SetActive(show);
     }
 
     public void SetupCurrentTown(Hex curHex, Hex[] aroundHexes)
     {
+        if (workshop == null && colonyHeader != null && warehousePanel != null)
+            workshop = WorkshopPanel.Create(colonyHeader, warehousePanel, townFeedback.font);
+
         //Terrain
         SetupHexSlots(curHex, aroundHexes);
 
@@ -375,6 +383,7 @@ public class UIManager : MonoBehaviour
 
         //Working Workers
         SetupUnitDragWorkingInTerrain();
+        SetupWorkshopWorkers(curHex.Town);
         SetupYieldInTerrain();
 
         //Town Info
@@ -387,6 +396,30 @@ public class UIManager : MonoBehaviour
 
         //Text
         UpdateMoneyText();
+    }
+
+    private void SetupWorkshopWorkers(Town town)
+    {
+        if (workshop == null)
+            return;
+
+        for (int i = 0; i < Town.WorkshopRecipes.Count; i++)
+        {
+            LandUnit worker = town.GetWorkshopWorker(i);
+            if (worker == null)
+                continue;
+
+            GameObject icon = Instantiate(unitDragPrefab, workshop.GetWorkerSlot(i));
+            allUnitDrags.Add(icon);
+            icon.GetComponent<UnitDrag>().UnitInit(worker);
+            icon.transform.localScale = Vector3.one * WorkshopPanel.WorkerIconScale;
+        }
+    }
+
+    public void RefreshWorkshop()
+    {
+        if (workshop != null && workshop.isActiveAndEnabled)
+            workshop.Refresh(GameManager.instance.CurTown);
     }
 
     private void SetupYieldInTerrain()
@@ -469,6 +502,7 @@ public class UIManager : MonoBehaviour
         blockImage.SetActive(false);
         professionPanel.SetActive(false);
         UpdateTotalFoodIcons();
+        RefreshWorkshop();
     }
 
     public void SetupParentSpacing(int n, Transform parent, int iconWidth, int parentWidth)
@@ -651,7 +685,8 @@ public class UIManager : MonoBehaviour
         }
         else
         {
-            townPanel.SetActive(false);
+            if (townPanel.activeInHierarchy)
+                ToggleTownPanel(false);
             europePanel.SetActive(true);
             inEurope = true;
 
@@ -931,6 +966,7 @@ public class UIManager : MonoBehaviour
                 {
                     SetupUnitDragOutsideTown(GameManager.instance.CurTown.CurHex);
                     SetupUnitDragWorkingInTerrain();
+                    SetupWorkshopWorkers(GameManager.instance.CurTown);
                 }
                 break;
         }
@@ -946,7 +982,7 @@ public class UIManager : MonoBehaviour
             for (int i = 0; i < units.Length; i++)
             {
                 LandUnitData unit = units[i];
-                if (unit.price <= 0)
+                if (!unit.CanRecruitInEurope)
                     continue;
 
                 int index = i;
@@ -997,14 +1033,19 @@ public class UIManager : MonoBehaviour
 
     public void CreateUnitDragInEuropePort(int i) //Map with Train Each Unit Button
     {
-        if (!GameManager.instance.CheckLandUnitPriceAndMoney(i))
+        GameManager game = GameManager.instance;
+        LandUnitData[] units = game.LandUnitData;
+        if (i < 0 || i >= units.Length || !units[i].CanRecruitInEurope)
+            return;
+
+        if (!game.CheckLandUnitPriceAndMoney(i))
         {
             ToggleTrainPanel(false);
-            ShowManagementFeedback($"You need {GameManager.instance.LandUnitData[i].price:N0} gold for this worker.");
+            ShowManagementFeedback($"You need {units[i].price:N0} gold for this worker.");
             return;
         }
 
-        LandUnit landUnit = GameManager.instance.GenerateLandUnitInEurope(i);
+        LandUnit landUnit = game.GenerateLandUnitInEurope(i);
         EuropeManager.instance.LandUnitsInEurope.Add(landUnit);
 
         GameObject unitObj = Instantiate(unitDragPrefab, europePortUnitParent.transform);
@@ -1013,7 +1054,7 @@ public class UIManager : MonoBehaviour
         UnitDrag unitDrag = unitObj.GetComponent<UnitDrag>();
         unitDrag.UnitInit(landUnit);
 
-        GameManager.instance.PayUnitPrice(i);
+        game.PayUnitPrice(i);
         UpdateMoneyEuropeText();
         ToggleTrainPanel(false);
         ShowManagementFeedback($"{landUnit.UnitName} is waiting at the European port.");

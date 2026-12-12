@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 017_Ranchers
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Ranchers
-  trainingDescription: Horse breeding specialist. Ranching is pending.
+  trainingDescription: Breed 2 new horses per turn with 2 horses in the colony warehouse.
   landUnitType: 17
   strength: 1
   movePointMax: 3

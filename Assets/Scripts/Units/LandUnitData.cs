@@ -15,4 +15,9 @@ public class LandUnitData : ScriptableObject
     public bool hasMusket;
     public bool hasHorse;
     public int price;
+    [SerializeField] private bool excludeFromEurope;
+
+    public bool CanArriveInEurope => !excludeFromEurope
+        && landUnitType is not (LandUnitType.PlainIndians or LandUnitType.TropicalIndians);
+    public bool CanRecruitInEurope => CanArriveInEurope && price > 0;
 }

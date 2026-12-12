@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 020_CottonWeavers
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Cotton Weavers
-  trainingDescription: Cloth production specialist. Workshop role is pending.
+  trainingDescription: Double cloth production from cotton.
   landUnitType: 20
   strength: 1
   movePointMax: 3

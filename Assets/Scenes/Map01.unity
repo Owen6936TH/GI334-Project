@@ -26816,6 +26816,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
   townPanel: {fileID: 813361400}
+  colonyHeader: {fileID: 1081564194}
+  warehousePanel: {fileID: 208679140}
   centerSlot: {fileID: 1350897722}
   areaSlots:
   - {fileID: 1990540855}

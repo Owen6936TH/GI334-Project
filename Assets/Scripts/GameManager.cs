@@ -367,8 +367,7 @@ public class GameManager : MonoBehaviour
                 curUnit.gameObject.SetActive(false);
         }
 
-        if (unit.CurHex != null && unit.UnitType == UnitType.Land
-            && unit.UnitStatus != UnitStatus.WorkInField && unit.UnitStatus != UnitStatus.Hidden)
+        if (IsSelectableMapUnit(unit) && unit.UnitType == UnitType.Land)
         {
             unit.gameObject.SetActive(true);
             unit.SetUnitToFrontLayerOrder();
@@ -842,7 +841,8 @@ public class GameManager : MonoBehaviour
         {
             if (other != null && other.UnitType == UnitType.Land && other.Faction == playerFaction)
             {
-                if (other != thisUnit && (other.UnitStatus != UnitStatus.WorkInField && other.UnitStatus != UnitStatus.OnBoard))
+                if (other != thisUnit && other.UnitStatus != UnitStatus.WorkInField
+                    && other.UnitStatus != UnitStatus.WorkInTown && other.UnitStatus != UnitStatus.OnBoard)
                 {
                     other.gameObject.SetActive(true);
                     return;
@@ -962,7 +962,11 @@ public class GameManager : MonoBehaviour
     private void RemoveDeadUnit(Unit unit)
     {
         if (unit.CurHex != null)
+        {
             unit.CurHex.UnitsInHex.RemoveAll(other => other == unit);
+            if (unit is LandUnit worker && worker.UnitStatus == UnitStatus.WorkInTown && unit.CurHex.Town != null)
+                unit.CurHex.Town.RemoveWorkshopWorker(worker);
+        }
 
         unit.Faction.Units.Remove(unit);
         if (curUnit == unit)
@@ -1194,27 +1198,6 @@ public class GameManager : MonoBehaviour
                 break;
             case LandUnitType.SilverMiners:
                 productID = 7;
-                break;
-            case LandUnitType.Ranchers:
-                productID = 8;
-                break;
-            case LandUnitType.RumDistillers:
-                productID = 9;
-                break;
-            case LandUnitType.Tobacconists:
-                productID = 10;
-                break;
-            case LandUnitType.CottonWeavers:
-                productID = 11;
-                break;
-            case LandUnitType.FurTraders:
-                productID = 12;
-                break;
-            case LandUnitType.Blacksmiths:
-                productID = 14;
-                break;
-            case LandUnitType.Gunsmiths:
-                productID = 15;
                 break;
             case LandUnitType.Carpenters:
                 productID = 16;//Hammers
