@@ -252,7 +252,9 @@ public class Hex : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (eventData.button == PointerEventData.InputButton.Right)
+        if (eventData.button == PointerEventData.InputButton.Left && town != null)
+            gameMgr?.SetupCurrentTown(town);
+        else if (eventData.button == PointerEventData.InputButton.Right)
             gameMgr?.IssueMapOrder(this);
     }
 

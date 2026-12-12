@@ -37,7 +37,7 @@ public class CameraController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (GameManager.instance != null && !GameManager.instance.IsMapOpen)
+        if (GameManager.instance != null && (!GameManager.instance.IsMapOpen || GameManager.instance.ShipTradePartner != null))
             return;
 
         MoveByKB();

@@ -354,17 +354,28 @@ public class UIManager : MonoBehaviour
 
     public void ToggleTownPanel(bool show)
     {
+        townPanel.SetActive(show);
         if (show == false)
         {
+            GameManager game = GameManager.instance;
+            Town town = game.CurTown;
             DestroyOldUnitDrag();
             RemoveAllYieldIcons();
-            HideUnitWorkInTown(GameManager.instance.CurTown.CurHex);
+            HideUnitWorkInTown(town.CurHex);
             DestroyAllShipIcons();
             DisableAllCargoSlots(cargoSlots);
             DeleteAllCargoDragsInSlots(cargoSlots);
             workshop?.Show(false);
+
+            Unit selected = game.SelectedMapUnit;
+            if (selected == null || !selected.gameObject.activeInHierarchy)
+            {
+                Unit worker = town.CurHex.UnitsInHex.Find(unit => unit is LandUnit && unit != null
+                    && unit.Faction == game.PlayerFaction && unit.UnitStatus == UnitStatus.None);
+                if (worker != null)
+                    game.TrySelectMapUnit(worker);
+            }
         }
-        townPanel.SetActive(show);
     }
 
     public void SetupCurrentTown(Hex curHex, Hex[] aroundHexes)

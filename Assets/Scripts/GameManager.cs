@@ -9,11 +9,18 @@ public enum MapAction
     Move,
     Board,
     Land,
-    Attack
+    Attack,
+    Trade
 }
 
 public class GameManager : MonoBehaviour
 {
+    public const int ShipTradeGoodsCost = 20;
+    public const int ShipTradeToolsReceived = 10;
+    public const int ShipTradeToolsId = 14;
+    public const int FirstShipTradeProductId = 1; // Sugar, tobacco, cotton
+    public const int ShipTradeOfferCount = 3;
+
     public static readonly Color SelectionColor = new Color32(244, 199, 119, 255);
     [SerializeField]
     private Grid grid;
@@ -140,10 +147,12 @@ public class GameManager : MonoBehaviour
     public bool FirstTimeMakeLandfall { get { return firstTimeMakeLandfall; } set { firstTimeMakeLandfall = value; } }
 
     private int pendingPlayerCombats;
+    public NavalUnit ShipTradePartner { get; private set; }
 
     public bool IsMapOpen => UIManager.instance != null && !UIManager.instance.InEurope
         && !UIManager.instance.TownPanel.activeInHierarchy;
-    public bool HasOpenDialog => DialogManager.instance != null && DialogManager.instance.HasOpenDialog;
+    public bool HasOpenDialog => ShipTradePartner != null
+        || (DialogManager.instance != null && DialogManager.instance.HasOpenDialog);
     public bool IsResolvingPlayerAction => pendingPlayerCombats > 0
         || (playerFaction != null && playerFaction.Units.Exists(static unit => unit != null && unit.IsMoving));
     public bool CanUseTurnControls => playerTurn && playerFaction != null && !HasOpenDialog
@@ -196,6 +205,13 @@ public class GameManager : MonoBehaviour
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null)
             return;
+
+        if (ShipTradePartner != null)
+        {
+            if (keyboard.escapeKey.wasPressedThisFrame)
+                CloseShipTrade();
+            return;
+        }
 
         if (keyboard.iKey.wasPressedThisFrame)
             ToggleHexText();
@@ -285,9 +301,11 @@ public class GameManager : MonoBehaviour
         GameObject obj = Instantiate(navalUnitPrefab, hex.Pos, Quaternion.identity, faction.UnitParent);
         NavalUnit ship = obj.GetComponent<NavalUnit>();
 
-        ship.UnitInit(this, faction, navalUnitData[0]); //Caravel
+        int shipType = faction == playerFaction ? (int)NavalUnitType.Caravel : (int)NavalUnitType.Merchantman;
+        ship.UnitInit(this, faction, navalUnitData[shipType]);
         ship.SetupPosition(hex);
         faction.Units.Add(ship); //First Unit of European nations is a ship
+        hex.UnitsInHex.Add(ship);
 
         if (faction == playerFaction)
         {
@@ -298,6 +316,7 @@ public class GameManager : MonoBehaviour
         }
         else
         {
+            ship.AddCargo(0, ShipTradeToolsId, 2 * ShipTradeToolsReceived);
             Hex destinationHex = FindNearestLandHexToLand(yPos);
             if (destinationHex != null)
                 ship.SetUnitDestination(destinationHex);
@@ -405,7 +424,20 @@ public class GameManager : MonoBehaviour
 
         defender = HexCalculator.CheckIfThisHexHasOtherFactionUnit(hex, unit.Faction);
         if (defender != null)
+        {
+            if (unit is NavalUnit ship)
+            {
+                foreach (Unit occupant in hex.UnitsInHex)
+                {
+                    if (occupant is NavalUnit partner && CanParleyWithShip(ship, partner))
+                    {
+                        defender = partner;
+                        return MapAction.Trade;
+                    }
+                }
+            }
             return MapAction.Attack;
+        }
 
         if (hex.Town != null && hex.Town.Faction != unit.Faction)
             return MapAction.None;
@@ -427,7 +459,29 @@ public class GameManager : MonoBehaviour
             return;
 
         MapAction action = GetMapAction(curUnit, hex, out Unit defender);
-        if (action == MapAction.None || !curUnit.HasMovePointsFor(hex))
+        if (action == MapAction.None)
+            return;
+
+        if (clickedUnit != null && clickedUnit.CurHex == hex && clickedUnit.Faction != curUnit.Faction)
+        {
+            defender = clickedUnit;
+            action = curUnit is NavalUnit ship && clickedUnit is NavalUnit partner && CanParleyWithShip(ship, partner)
+                ? MapAction.Trade : MapAction.Attack;
+        }
+
+        if (action == MapAction.Trade)
+        {
+            if (defender.Faction.MetByPlayer)
+                ShipTradePartner = (NavalUnit)defender;
+            else
+            {
+                curForeignFaction = defender.Faction;
+                DialogManager.instance.ToggleForeignDialog(true);
+            }
+            return;
+        }
+
+        if (!curUnit.HasMovePointsFor(hex))
             return;
 
         if (action != MapAction.Attack)
@@ -436,13 +490,94 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        if (clickedUnit != null && clickedUnit.CurHex == hex && clickedUnit.Faction != curUnit.Faction)
-            defender = clickedUnit;
-
         if (defender.Faction.AtPeaceWithPlayer)
             ToAttackNationAtPeace(defender);
         else
             curUnit.AttackUnit(hex, defender);
+    }
+
+    private bool CanParleyWithShip(NavalUnit ship, NavalUnit partner)
+        => ship != null && partner != null && ship.Faction == playerFaction && ship.Faction.IsEuropean
+        && partner.Faction != ship.Faction && partner.Faction.IsEuropean && partner.Faction.AtPeaceWithPlayer
+        && ship.UnitStatus == UnitStatus.None && partner.UnitStatus == UnitStatus.None
+        && !ship.IsMoving && !partner.IsMoving && partner.CurHex != null && partner.CurHex.Visible
+        && partner.isActiveAndEnabled && ship.isActiveAndEnabled;
+
+    private bool CanContinueShipTrade(out NavalUnit ship, out NavalUnit partner)
+    {
+        ship = curUnit as NavalUnit;
+        partner = ShipTradePartner;
+        return playerTurn && IsMapOpen && !IsResolvingPlayerAction && !DialogManager.instance.HasOpenDialog
+            && CanParleyWithShip(ship, partner) && partner.Faction.MetByPlayer
+            && CheckIfHexIsAdjacent(ship.CurHex, partner.CurHex)
+            && ship.CurHex.UnitsInHex.Contains(ship) && partner.CurHex.UnitsInHex.Contains(partner);
+    }
+
+    public void CloseShipTrade() => ShipTradePartner = null;
+
+    public bool CanAttackShipTradePartner => CanContinueShipTrade(out NavalUnit ship, out NavalUnit partner)
+        && ship.HasMovePointsFor(partner.CurHex);
+
+    public void AttackShipTradePartner()
+    {
+        if (!CanAttackShipTradePartner)
+            return;
+
+        NavalUnit partner = ShipTradePartner;
+        CloseShipTrade();
+        ToAttackNationAtPeace(partner);
+    }
+
+    public string PreviewShipTrade(int productId, out bool canExchange)
+    {
+        string summary = PlanShipTrade(productId, out List<Cargo> shipHold, out _, out _, out _);
+        canExchange = shipHold != null;
+        return summary;
+    }
+
+    public string ExchangeShipCargo(int productId)
+    {
+        string summary = PlanShipTrade(productId, out List<Cargo> shipHold, out List<Cargo> partnerHold,
+            out NavalUnit ship, out NavalUnit partner);
+        if (shipHold == null)
+            return summary;
+
+        ship.CargoList = shipHold;
+        partner.CargoList = partnerHold;
+        return $"Exchanged {ShipTradeGoodsCost} {productData[productId].productName} for {ShipTradeToolsReceived} tools.";
+    }
+
+    private string PlanShipTrade(int productId, out List<Cargo> shipHold, out List<Cargo> partnerHold,
+        out NavalUnit ship, out NavalUnit partner)
+    {
+        shipHold = null;
+        partnerHold = null;
+        if (!CanContinueShipTrade(out ship, out partner))
+            return "The ships can no longer trade.";
+
+        if (productId < FirstShipTradeProductId || productId >= FirstShipTradeProductId + ShipTradeOfferCount)
+            return "This product is not part of the offer.";
+
+        if (partner.CargoQuantity(ShipTradeToolsId) < ShipTradeToolsReceived)
+            return "The other ship has run out of tools.";
+
+        int available = ship.CargoQuantity(productId);
+        if (available < ShipTradeGoodsCost)
+            return $"You carry {available} of {ShipTradeGoodsCost} required.";
+
+        List<Cargo> newShipHold = ship.PlanCargoExchange(productId, ShipTradeGoodsCost,
+            ShipTradeToolsId, ShipTradeToolsReceived);
+        if (newShipHold == null)
+            return "Your hold has no room for the tools.";
+
+        partnerHold = partner.PlanCargoExchange(ShipTradeToolsId, ShipTradeToolsReceived,
+            productId, ShipTradeGoodsCost);
+        if (partnerHold == null)
+            return "The other ship has no room for this cargo.";
+
+        shipHold = newShipHold;
+        return $"Hold slots after trade: {newShipHold.Count + ship.Passengers.Count}/{ship.CargoHoldNum} yours"
+            + $" · {partnerHold.Count + partner.Passengers.Count}/{partner.CargoHoldNum} theirs";
     }
 
     public void OrderPioneer(bool build)

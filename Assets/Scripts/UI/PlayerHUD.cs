@@ -50,6 +50,15 @@ public class PlayerHUD : MonoBehaviour
     private Button endTurnButton;
     private Button contextButton;
     private GameObject helpPanel;
+    private RectTransform tradeOverlay;
+    private RectTransform tradePanel;
+    private TextMeshProUGUI tradeTitle;
+    private TextMeshProUGUI tradeStock;
+    private TextMeshProUGUI tradeFeedback;
+    private Button tradeAttackButton;
+    private NavalUnit displayedTradePartner;
+    private readonly (Button Button, TextMeshProUGUI Label, TextMeshProUGUI Details)[] tradeOffers =
+        new (Button, TextMeshProUGUI, TextMeshProUGUI)[GameManager.ShipTradeOfferCount];
     private UnitCommand context;
     private (Faction Faction, Unit Unit, int Turn, int Year, int Gold, int Colonies, int Moves, int Tools,
         UnitStatus Status, Hex Hex, bool Forest, bool Busy, bool Coast, bool Landed, int Cargo,
@@ -58,12 +67,13 @@ public class PlayerHUD : MonoBehaviour
 
     private void Awake()
     {
-        group = gameObject.AddComponent<CanvasGroup>();
         layout = CreateRect("Map HUD", (RectTransform)transform, new Vector2(.5f, .5f), Vector2.zero, Vector2.zero);
+        group = layout.gameObject.AddComponent<CanvasGroup>();
         BuildExpeditionPanel();
         BuildUnitPanel();
         BuildCommandPanel();
         BuildHelpPanel();
+        BuildShipTrade();
         FitLayout();
         SetVisible(false);
     }
@@ -81,14 +91,14 @@ public class PlayerHUD : MonoBehaviour
             var costLayer = new GameObject("Movement cost", typeof(RectTransform), typeof(Canvas));
             var costRect = (RectTransform)costLayer.transform;
             costRect.SetParent(marker.transform, false);
-            costRect.sizeDelta = new Vector2(54, 52);
+            costRect.sizeDelta = new Vector2(96, 52);
             costRect.localPosition = new Vector3(.25f, -.026f, 0);
             costRect.localScale = Vector3.one * .01f;
             Canvas canvas = costLayer.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.WorldSpace;
             canvas.overrideSorting = true;
             canvas.sortingOrder = icon.sortingOrder + 1;
-            TextMeshProUGUI cost = CreateText(costRect, "Move points", 27, -26, 54, 52, 44, Cream,
+            TextMeshProUGUI cost = CreateText(costRect, "Map marker label", 48, -26, 96, 52, 44, Cream,
                 centered: true, bold: true);
 
             markers[i] = (icon, cost, -1);
@@ -117,6 +127,18 @@ public class PlayerHUD : MonoBehaviour
         Faction faction = game != null ? game.PlayerFaction : null;
         bool visible = faction != null && game.PlayerTurn && game.IsMapOpen && !game.HasOpenDialog;
         SetVisible(visible);
+        NavalUnit partner = game != null ? game.ShipTradePartner : null;
+        if (partner != displayedTradePartner || tradeOverlay.gameObject.activeSelf != (partner != null))
+        {
+            displayedTradePartner = partner;
+            tradeOverlay.gameObject.SetActive(partner != null);
+            if (partner != null)
+            {
+                tradeTitle.text = $"Trade with {partner.Faction.Nation} · {partner.UnitName}";
+                tradeFeedback.text = "";
+                RefreshShipTrade(game);
+            }
+        }
 
         Unit unit = visible ? game.SelectedMapUnit : null;
         bool canAct = visible && !game.IsResolvingPlayerAction;
@@ -182,6 +204,8 @@ public class PlayerHUD : MonoBehaviour
         float scale = Mathf.Clamp(area.x / 1060f, .4f, 1f);
         layout.localScale = Vector3.one * scale;
         layout.sizeDelta = area / scale;
+        if (tradePanel != null)
+            tradePanel.localScale = Vector3.one * Mathf.Min(scale, area.x / 820f, area.y / 470f);
     }
 
     private (int AvailableActions, bool HasUnaffordableMove) UpdateMarkers(GameManager game, Unit unit)
@@ -193,7 +217,8 @@ public class PlayerHUD : MonoBehaviour
             Hex hex = unit != null ? HexCalculator.FindHexByDir(unit.CurHex, (HexDirection)i, game.AllHexes) : null;
             MapAction action = hex != null && hex.Visible ? game.GetMapAction(unit, hex, out _) : MapAction.None;
             bool showCost = action is MapAction.Move or MapAction.Land or MapAction.Board;
-            bool canAfford = action != MapAction.None && unit.HasMovePointsFor(hex);
+            bool trade = action == MapAction.Trade;
+            bool canAfford = trade || (action != MapAction.None && unit.HasMovePointsFor(hex));
             bool showMarker = canAfford || showCost;
             ref var marker = ref markers[i];
             marker.Icon.gameObject.SetActive(showMarker);
@@ -201,15 +226,21 @@ public class PlayerHUD : MonoBehaviour
                 continue;
 
             marker.Icon.transform.position = hex.transform.position;
-            marker.Icon.color = canAfford ? Color.white : (Color)UnaffordableMarker;
+            marker.Icon.color = trade ? (Color)Gold : canAfford ? Color.white : (Color)UnaffordableMarker;
             marker.Icon.sprite = action switch
             {
-                MapAction.Move => moveMarker,
+                MapAction.Move or MapAction.Trade => moveMarker,
                 MapAction.Board => boardMarker,
                 MapAction.Land => landMarker,
                 _ => attackMarker
             };
-            marker.Cost.gameObject.SetActive(showCost);
+            marker.Cost.gameObject.SetActive(showCost || trade);
+            if (trade && marker.Cost.text != "Trade")
+            {
+                marker.Cost.color = Gold;
+                marker.Cost.text = "Trade";
+                marker.ShownCost = -1;
+            }
             if (showCost)
             {
                 marker.Cost.color = canAfford ? Cream : Muted;
@@ -316,12 +347,12 @@ public class PlayerHUD : MonoBehaviour
             return unit != null && unit.IsMoving ? "Wait for the move to finish." : "Resolving combat…";
         if (unit == null)
         {
+            if (colonies > 0 && !game.CanSelectNextUnit)
+                return "Click an owned colony to manage workers and goods.";
             if (shipsInPort > 0)
                 return "Open Europe to trade or send a ship back to the New World.";
             if (atSea > 0)
                 return "Your expedition is at sea. End the turn to advance the voyage.";
-            if (colonies > 0 && !game.CanSelectNextUnit)
-                return "Click an owned colony to manage workers and goods.";
             return game.CanSelectNextUnit ? "Click a friendly unit or choose Next unit." : "No units on the map.";
         }
 
@@ -344,6 +375,9 @@ public class PlayerHUD : MonoBehaviour
                 : "Still offshore. Select the ship and sail next to land.";
         if (actions == 0 && hasUnaffordableMove)
             return "The marked tiles cost more moves than this unit has left.";
+        if ((actions & (1 << (int)MapAction.Trade)) != 0)
+            return $"{RightClick}  Right-click a ship marked Trade to see its offer.";
+
         if (unit is NavalUnit)
         {
             if (cargo > 0)
@@ -412,7 +446,7 @@ public class PlayerHUD : MonoBehaviour
         helpPanel = help.gameObject;
         CreateText(help, "Help heading", 276, -41, 494, 44, 31, Gold, bold: true).text = "Map controls";
         CreateControlRow(help, -83, LeftClick, "Select a unit or open a colony");
-        CreateControlRow(help, -117, RightClick, "Act on a marked hex");
+        CreateControlRow(help, -117, RightClick, "Move, board, attack or trade");
         CreateControlRow(help, -151,
             "<sprite name=\"Keyboard_W\"><sprite name=\"Keyboard_A\"><sprite name=\"Keyboard_S\"><sprite name=\"Keyboard_D\">  /  "
             + "<sprite name=\"Keyboard_Up Arrow\"><sprite name=\"Keyboard_Left Arrow\">"
@@ -429,6 +463,61 @@ public class PlayerHUD : MonoBehaviour
         RectTransform toggle = CreateRect("Controls button", layout, Vector2.one, new Vector2(-106, -48), Vector2.zero);
         CreateButton(toggle, "Controls", 0, 0, 164, 46, secondaryButtonSprite,
             "Controls", () => helpPanel.SetActive(!helpPanel.activeSelf), out _);
+    }
+
+    private void BuildShipTrade()
+    {
+        tradeOverlay = CreateRect("Ship trade overlay", (RectTransform)transform, new Vector2(.5f, .5f),
+            Vector2.zero, Vector2.zero);
+        tradeOverlay.anchorMin = Vector2.zero;
+        tradeOverlay.anchorMax = Vector2.one;
+        tradeOverlay.gameObject.AddComponent<Image>().color = new Color32(10, 21, 26, 184);
+
+        tradePanel = CreateRect("Ship trade", tradeOverlay, new Vector2(.5f, .5f), Vector2.zero,
+            new Vector2(780, 428));
+        Image background = tradePanel.gameObject.AddComponent<Image>();
+        background.sprite = panelSprite;
+        background.type = Image.Type.Sliced;
+        tradeTitle = CreateText(tradePanel, "Trading partner", 390, -41, 700, 44, 32, Gold, bold: true);
+        tradeStock = CreateText(tradePanel, "Offered cargo", 390, -89, 700, 35, 24, Cream);
+
+        for (int i = 0; i < tradeOffers.Length; i++)
+        {
+            int productId = GameManager.FirstShipTradeProductId + i;
+            int y = -148 - 64 * i;
+            TextMeshProUGUI details = CreateText(tradePanel, "Exchange requirements and hold space",
+                282, y, 484, 52, 22, Muted);
+            Button button = CreateButton(tradePanel, "Exchange cargo", 636, y, 208, 48, primaryButtonSprite,
+                "", () =>
+                {
+                    GameManager game = GameManager.instance;
+                    tradeFeedback.text = game.ExchangeShipCargo(productId);
+                    RefreshShipTrade(game);
+                }, out TextMeshProUGUI label);
+            tradeOffers[i] = (button, label, details);
+        }
+
+        tradeFeedback = CreateText(tradePanel, "Exchange result", 390, -330, 700, 37, 23, Gold);
+        tradeAttackButton = CreateButton(tradePanel, "Attack trading partner", 130, -380, 180, 48,
+            secondaryButtonSprite, "Attack...", () => GameManager.instance.AttackShipTradePartner(), out _);
+        CreateButton(tradePanel, "Close ship trade", 650, -380, 180, 48, secondaryButtonSprite,
+            "Close", () => GameManager.instance.CloseShipTrade(), out _);
+        tradeOverlay.gameObject.SetActive(false);
+    }
+
+    private void RefreshShipTrade(GameManager game)
+    {
+        int tools = game.ShipTradePartner.CargoQuantity(GameManager.ShipTradeToolsId);
+        tradeStock.text = $"Receive {GameManager.ShipTradeToolsReceived} tools per exchange · {tools} tools aboard";
+        tradeAttackButton.interactable = game.CanAttackShipTradePartner;
+        for (int i = 0; i < tradeOffers.Length; i++)
+        {
+            int productId = GameManager.FirstShipTradeProductId + i;
+            var (button, label, details) = tradeOffers[i];
+            label.text = $"Give {GameManager.ShipTradeGoodsCost} {game.ProductData[productId].productName}";
+            details.text = game.PreviewShipTrade(productId, out bool canExchange);
+            button.interactable = canExchange;
+        }
     }
 
     private void CreateControlRow(RectTransform parent, int y, string prompts, string action)
