@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 008_Lumberjacks
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Lumberjacks
+  trainingDescription: Double lumber production on forest tiles.
   landUnitType: 8
   strength: 1
   movePointMax: 3

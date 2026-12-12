@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 007_Fishermen
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Fishermen
+  trainingDescription: Double food production on water tiles.
   landUnitType: 7
   strength: 1
   movePointMax: 3

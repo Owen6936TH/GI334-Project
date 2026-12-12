@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 004_Frigate
   m_EditorClassIdentifier: Assembly-CSharp::NavalUnitData
   unitName: Frigate
+  purchaseDescription: Warship with the highest combat strength.
   navalUnitType: 4
   strength: 16
   movePointMax: 6

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 002_HardyPioneers
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Hardy Pioneers
+  trainingDescription: Clear forests or found colonies. Each order costs 20 tools.
   landUnitType: 2
   strength: 1
   movePointMax: 3

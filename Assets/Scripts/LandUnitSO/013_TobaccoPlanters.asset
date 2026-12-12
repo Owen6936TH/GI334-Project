@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 013_TobaccoPlanters
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Tobacco Planters
+  trainingDescription: Double tobacco production on work tiles.
   landUnitType: 13
   strength: 1
   movePointMax: 3

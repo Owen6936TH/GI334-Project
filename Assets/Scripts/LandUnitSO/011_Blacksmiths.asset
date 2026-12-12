@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 011_Blacksmiths
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Blacksmiths
+  trainingDescription: Toolmaking specialist. Workshop role is pending.
   landUnitType: 11
   strength: 1
   movePointMax: 3

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 005_SeasonedScouts
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Seasoned Scouts
+  trainingDescription: Explore overland with a 2-tile sight range.
   landUnitType: 5
   strength: 1
   movePointMax: 3

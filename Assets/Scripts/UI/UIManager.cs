@@ -801,8 +801,12 @@ public class UIManager : MonoBehaviour
             {
                 int index = i;
                 NavalUnitData ship = ships[i];
+                string stats = $"{ship.cargoHoldNum} cargo/passenger slots | {ship.movePointMax} movement | {ship.strength} strength";
+                string description = string.IsNullOrWhiteSpace(ship.purchaseDescription)
+                    ? stats
+                    : $"{ship.purchaseDescription}\n{stats}";
                 BindCatalogRow(shipCatalogRow, i, ship.unitName, ship.shipIcon, ship.price,
-                    () => AddNewShipInEurope(index));
+                    () => AddNewShipInEurope(index), description);
             }
             HideUnusedCatalogRows(shipCatalogRow.transform.parent, ships.Length);
             shipCatalogReady = true;
@@ -947,7 +951,7 @@ public class UIManager : MonoBehaviour
 
                 int index = i;
                 BindCatalogRow(trainCatalogRow, rowIndex++, unit.unitName, unit.unitIcon, unit.price,
-                    () => CreateUnitDragInEuropePort(index));
+                    () => CreateUnitDragInEuropePort(index), unit.trainingDescription);
             }
             HideUnusedCatalogRows(trainCatalogRow.transform.parent, rowIndex);
             trainCatalogReady = true;
@@ -957,7 +961,7 @@ public class UIManager : MonoBehaviour
     }
 
     private void BindCatalogRow(Button template, int rowIndex, string name, Sprite icon, int price,
-        UnityEngine.Events.UnityAction select)
+        UnityEngine.Events.UnityAction select, string description = null)
     {
         Transform rows = template.transform.parent;
         Button row = rowIndex < rows.childCount
@@ -965,7 +969,15 @@ public class UIManager : MonoBehaviour
             : Instantiate(template, rows);
         row.name = name;
         row.transform.Find("UnitImage").GetComponent<Image>().sprite = icon;
-        row.transform.Find("ProfessionText (TMP)").GetComponent<TMP_Text>().text = name;
+        TMP_Text professionText = row.transform.Find("ProfessionText (TMP)").GetComponent<TMP_Text>();
+        professionText.text = name;
+        if (!string.IsNullOrWhiteSpace(description))
+        {
+            RectTransform rowRect = (RectTransform)row.transform;
+            professionText.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,
+                Mathf.Min(100f, rowRect.rect.height - 8f));
+            professionText.text = $"{name}\n<size=80%>{description}</size>";
+        }
         row.transform.Find("PriceText (TMP)").GetComponent<TMP_Text>().text = $"{price:N0} gold";
         row.onClick = new Button.ButtonClickedEvent();
         row.onClick.AddListener(select);

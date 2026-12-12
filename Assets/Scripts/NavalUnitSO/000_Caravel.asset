@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 000_Caravel
   m_EditorClassIdentifier: Assembly-CSharp::NavalUnitData
   unitName: Caravel
+  purchaseDescription: Low-cost ship for small shipments.
   navalUnitType: 0
   strength: 2
   movePointMax: 4

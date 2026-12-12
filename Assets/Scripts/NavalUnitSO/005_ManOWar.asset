@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 005_ManOWar
   m_EditorClassIdentifier: Assembly-CSharp::NavalUnitData
   unitName: Man-O-War
+  purchaseDescription: Warship with a large hold for cargo and troops.
   navalUnitType: 5
   strength: 6
   movePointMax: 5

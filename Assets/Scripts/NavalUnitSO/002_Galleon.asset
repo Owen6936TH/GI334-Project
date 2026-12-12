@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 002_Galleon
   m_EditorClassIdentifier: Assembly-CSharp::NavalUnitData
   unitName: Galleon
+  purchaseDescription: Large hold for bulk trade and transport.
   navalUnitType: 2
   strength: 10
   movePointMax: 6

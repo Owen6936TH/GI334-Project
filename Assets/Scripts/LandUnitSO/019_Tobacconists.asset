@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 019_Tobacconists
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Tobacconists
+  trainingDescription: Cigar production specialist. Workshop role is pending.
   landUnitType: 19
   strength: 1
   movePointMax: 3

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 022_Missionaries
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Missionaries
+  trainingDescription: Diplomacy specialist. Missionary role is pending.
   landUnitType: 22
   strength: 1
   movePointMax: 3

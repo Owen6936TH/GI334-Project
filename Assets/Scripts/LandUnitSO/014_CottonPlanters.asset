@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 014_CottonPlanters
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Cotton Planters
+  trainingDescription: Double cotton production on work tiles.
   landUnitType: 14
   strength: 1
   movePointMax: 3

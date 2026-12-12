@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 010_OreMiners
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Ore Miners
+  trainingDescription: Double iron ore production on work tiles.
   landUnitType: 10
   strength: 1
   movePointMax: 3

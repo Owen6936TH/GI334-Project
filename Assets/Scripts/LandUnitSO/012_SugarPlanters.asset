@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 012_SugarPlanters
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Sugar Planters
+  trainingDescription: Double sugar production on work tiles.
   landUnitType: 12
   strength: 1
   movePointMax: 3

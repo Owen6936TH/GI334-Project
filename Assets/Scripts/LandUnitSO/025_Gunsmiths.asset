@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 025_Gunsmiths
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Gunsmiths
+  trainingDescription: Musket production specialist. Workshop role is pending.
   landUnitType: 25
   strength: 1
   movePointMax: 3

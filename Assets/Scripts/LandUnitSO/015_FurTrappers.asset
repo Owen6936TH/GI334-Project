@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 015_FurTrappers
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Fur Trappers
+  trainingDescription: Double fur production on forest tiles.
   landUnitType: 15
   strength: 1
   movePointMax: 3

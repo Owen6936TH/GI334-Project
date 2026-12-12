@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 023_FirebrandPreachers
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Firebrand Preachers
+  trainingDescription: Religious specialist. Cross production is pending.
   landUnitType: 23
   strength: 1
   movePointMax: 3

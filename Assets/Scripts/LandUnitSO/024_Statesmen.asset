@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 024_Statesmen
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Statesmen
+  trainingDescription: Political specialist. Liberty Bell production is pending.
   landUnitType: 24
   strength: 1
   movePointMax: 3

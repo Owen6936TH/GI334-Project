@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 006_Farmers
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Farmers
+  trainingDescription: Double food production on land tiles.
   landUnitType: 6
   strength: 1
   movePointMax: 3

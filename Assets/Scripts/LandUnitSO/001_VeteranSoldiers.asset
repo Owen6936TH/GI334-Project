@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 001_VeteranSoldiers
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Veteran Soldiers
+  trainingDescription: Land combat unit with 2 strength.
   landUnitType: 1
   strength: 2
   movePointMax: 3
